@@ -1,0 +1,2649 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CTU Portfolio</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .arm-left {
+      bottom: 80px;
+      left: 20px;
+      animation: typingLeft 0.6s ease-in-out infinite;
+    }
+
+    .arm-right {
+      bottom: 80px;
+      right: 20px;
+      animation: typingRight 0.6s ease-in-out infinite 0.3s;
+      transform-origin: left center;
+    }
+
+    /* 손 */
+    .hand {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: linear-gradient(135deg, rgba(100, 150, 255, 0.4), rgba(150, 100, 255, 0.3));
+      border-radius: 50%;
+      box-shadow: 0 2px 10px rgba(100, 150, 255, 0.3);
+    }
+
+    .hand-left {
+      left: -10px;
+      top: -2px;
+    }
+
+    .hand-right {
+      right: -10px;
+      top: -2px;
+    }
+
+    /* Memoji 머리 - 원본 이미지 사용 */
+    .memoji-wrapper {
+      position: absolute;
+      top: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 3;
+      animation: headNod 3s ease-in-out infinite;
+    }
+
+    .intro-memoji {
+      width: 120px;
+      height: 120px;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    /* 윙크 오버레이 */
+    .wink-overlay {
+      position: absolute;
+      width: 16px;
+      height: 3px;
+      background: #000000;
+      border-radius: 50%;
+      top: 50%;
+      opacity: 0;
+      z-index: 10;
+      transform-origin: center;
+    }
+
+    .wink-left {
+      left: 25%;
+      transform: translateY(-5px);
+      animation: winkLeftEye 5s ease-in-out infinite;
+    }
+
+    .wink-right {
+      right: 25%;
+      transform: translateY(-5px);
+      animation: winkRightEye 5s ease-in-out infinite;
+    }
+
+    .intro-text {
+      font-size: 2rem;
+      font-weight: 300;
+      color: #ffffff;
+      letter-spacing: 0.2em;
+      animation: fadeInText 2s ease-in-out;
+      z-index: 1;
+    }
+
+    /* 애니메이션 */
+    @keyframes breathe {
+
+      0%,
+      100% {
+        transform: translateY(0px);
+      }
+
+      50% {
+        transform: translateY(-8px);
+      }
+    }
+
+    @keyframes headNod {
+
+      0%,
+      100% {
+        transform: translateX(-50%) rotateX(0deg);
+      }
+
+      30% {
+        transform: translateX(-50%) rotateX(-5deg);
+      }
+
+      60% {
+        transform: translateX(-50%) rotateX(3deg);
+      }
+    }
+
+    @keyframes typingLeft {
+
+      0%,
+      100% {
+        transform: rotate(-15deg) translateY(0px);
+      }
+
+      50% {
+        transform: rotate(-25deg) translateY(8px);
+      }
+    }
+
+    @keyframes typingRight {
+
+      0%,
+      100% {
+        transform: rotate(15deg) translateY(0px);
+      }
+
+      50% {
+        transform: rotate(25deg) translateY(8px);
+      }
+    }
+
+    @keyframes screenGlow {
+      0% {
+        left: -100%;
+      }
+
+      100% {
+        left: 100%;
+      }
+    }
+
+    @keyframes typing {
+      0% {
+        opacity: 0.3;
+        transform: scaleX(0.3);
+      }
+
+      50% {
+        opacity: 1;
+        transform: scaleX(1);
+      }
+
+      100% {
+        opacity: 0.4;
+        transform: scaleX(0.5);
+      }
+    }
+
+    @keyframes winkLeftEye {
+
+      0%,
+      48%,
+      100% {
+        opacity: 0;
+      }
+
+      49%,
+      51% {
+        opacity: 1;
+      }
+    }
+
+    @keyframes winkRightEye {
+
+      0%,
+      68%,
+      100% {
+        opacity: 0;
+      }
+
+      69%,
+      71% {
+        opacity: 1;
+      }
+    }
+
+    @keyframes fadeInText {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    #smokey-fluid-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: auto;
+      transition: filter 0.2s ease;
+      filter: brightness(1) contrast(1);
+      background: transparent;
+    }
+
+    #smokey-fluid-canvas.portfolio-active {
+      z-index: 50;
+      pointer-events: auto;
+    }
+
+    .content {
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+      animation: floatUp 6s ease-in-out infinite alternate;
+      padding: 0 20px;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      padding-top: 10vh;
+      padding-bottom: 4vh;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 3fr 1fr;
+      align-items: center;
+      gap: 5rem;
+      position: relative;
+      z-index: 5;
+      background: transparent;
+    }
+
+    .hero-memoji {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      perspective: 1000px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .memoji-container {
+      position: relative;
+      width: 340px;
+      height: 340px;
+      border-radius: 40px;
+      background: linear-gradient(135deg, rgba(100, 150, 255, 0.15), rgba(150, 100, 255, 0.15));
+      border: 2px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 30px 80px rgba(100, 150, 255, 0.3);
+      opacity: 1;
+      transform: translateY(0) scale(1) rotateY(0deg);
+      transition: all 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 20;
+      cursor: pointer;
+    }
+
+    .hero-copy.visible .memoji-container {
+      opacity: 1;
+      transform: translateY(0) scale(1) rotateY(0deg);
+      transition-delay: 0.6s;
+    }
+
+    .memoji-container:hover {
+      transform: translateY(-10px) scale(1.05) rotateY(5deg);
+      box-shadow: 0 40px 100px rgba(100, 150, 255, 0.5);
+    }
+
+    .memoji-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 38px;
+      position: relative;
+      z-index: 21;
+      display: block;
+      transition: transform 0.6s ease;
+    }
+
+    .memoji-container:hover img {
+      transform: scale(1.08);
+    }
+
+    .memoji-container::before {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 40px;
+      background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.1) 50%, transparent 70%);
+      top: 0;
+      left: -100%;
+      animation: shimmer 3s ease-in-out infinite;
+      z-index: 22;
+    }
+
+    .memoji-glow {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 40px;
+      background: radial-gradient(circle at 30% 30%, rgba(100, 150, 255, 0.4), transparent);
+      pointer-events: none;
+      animation: pulseGlow 3s ease-in-out infinite;
+      opacity: 0;
+    }
+
+    .memoji-container:hover .memoji-glow {
+      opacity: 1;
+    }
+
+    .intro-icon {
+      font-size: 4.5rem;
+      width: 140px;
+      height: 140px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, rgba(100, 150, 255, 0.4), rgba(150, 100, 255, 0.3));
+      border-radius: 25px;
+      color: #ffffff;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 15px 40px rgba(100, 150, 255, 0.3);
+      transition: all 0.4s ease;
+      overflow: hidden;
+    }
+
+    .intro-memoji {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 23px;
+    }
+
+    .intro-section:hover .intro-icon {
+      background: linear-gradient(135deg, rgba(100, 150, 255, 0.5), rgba(150, 100, 255, 0.4));
+      transform: scale(1.05) rotateY(5deg);
+      box-shadow: 0 20px 50px rgba(100, 150, 255, 0.4);
+    }
+
+    animation: shimmerSweep 3s infinite;
+    z-index: 22;
+    pointer-events: none;
+    }
+
+    .hero-content.hero-copy {
+      gap: 2rem;
+      transform: translateY(10px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+
+    .hero-copy.visible {
+      transform: translateY(0);
+    }
+
+    @keyframes pulseGlow {
+
+      0%,
+      100% {
+        opacity: 0.2;
+      }
+
+      50% {
+        opacity: 0.6;
+      }
+    }
+
+    @keyframes shimmerSweep {
+      0% {
+        left: -100%;
+      }
+
+      50%,
+      100% {
+        left: 100%;
+      }
+    }
+
+    @media (max-width: 1024px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+
+      .hero-memoji {
+        order: -1;
+        margin-bottom: 2.5rem;
+      }
+
+      .memoji-container {
+        width: 280px;
+        height: 280px;
+      }
+
+      .hero {
+        padding-top: 6vh;
+        padding-bottom: 3vh;
+      }
+    }
+
+    .about-flow {
+      padding: 4rem 0 2rem;
+      display: grid;
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .about-flow .card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 1.5rem;
+    }
+
+    .about-grid {
+      display: grid;
+      gap: 1.25rem;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    }
+
+    .about-footer {
+      margin: 2rem auto 4rem;
+      max-width: 1200px;
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    }
+
+    .skills-showcase {
+      padding: 6rem 0;
+      background: linear-gradient(180deg, transparent 0%, rgba(100, 150, 255, 0.03) 50%, transparent 100%);
+      position: relative;
+    }
+
+    .intro-section {
+      max-width: 1200px;
+      margin: 0 auto 5rem;
+      padding: 4rem;
+      background: linear-gradient(135deg, rgba(100, 150, 255, 0.15), rgba(150, 100, 255, 0.1));
+      border: 2px solid rgba(100, 150, 255, 0.4);
+      border-radius: 30px;
+      backdrop-filter: blur(20px);
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 3rem;
+      align-items: center;
+      opacity: 1;
+      transform: translateY(0);
+      transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .intro-section::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -10%;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(100, 150, 255, 0.15), transparent);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .intro-section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .intro-section:hover {
+      background: linear-gradient(135deg, rgba(100, 150, 255, 0.2), rgba(150, 100, 255, 0.15));
+      border-color: rgba(100, 150, 255, 0.6);
+      box-shadow: 0 20px 80px rgba(100, 150, 255, 0.2);
+      transform: translateY(-5px);
+    }
+
+    .intro-icon {
+      font-size: 4.5rem;
+      width: 140px;
+      height: 140px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, rgba(100, 150, 255, 0.4), rgba(150, 100, 255, 0.3));
+      border-radius: 25px;
+      color: #ffffff;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 15px 40px rgba(100, 150, 255, 0.3);
+      transition: all 0.4s ease;
+      overflow: hidden;
+    }
+
+    .intro-section:hover .intro-icon {
+      background: linear-gradient(135deg, rgba(100, 150, 255, 0.5), rgba(150, 100, 255, 0.4));
+      transform: scale(1.05) rotateY(5deg);
+      box-shadow: 0 20px 50px rgba(100, 150, 255, 0.4);
+    }
+
+    .intro-content {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .intro-title {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 300;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 0.5rem;
+    }
+
+    .intro-title strong {
+      font-weight: 700;
+      background: linear-gradient(135deg, #b9c5ff, #ffffff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .skills-title {
+      text-align: center;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 300;
+      margin-bottom: 4rem;
+      color: #ffffff;
+      letter-spacing: -0.01em;
+    }
+
+    .intro-info {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem 2rem;
+      margin-top: 2rem;
+    }
+
+    .info-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .intro-section.visible .info-item:nth-child(1) {
+      animation-delay: 0.2s;
+    }
+
+    .intro-section.visible .info-item:nth-child(2) {
+      animation-delay: 0.3s;
+    }
+
+    .intro-section.visible .info-item:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+
+    .intro-section.visible .info-item:nth-child(4) {
+      animation-delay: 0.5s;
+    }
+
+    .intro-section.visible .info-item:nth-child(5) {
+      animation-delay: 0.6s;
+    }
+
+    .info-label {
+      font-size: 0.9rem;
+      color: #a0a0a0;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .info-value {
+      font-size: 1.1rem;
+      color: #ffffff;
+      font-weight: 400;
+    }
+
+    .intro-text {
+      font-size: 1.15rem;
+      line-height: 1.9;
+      color: #e0e0e0;
+      font-weight: 300;
+      letter-spacing: 0.3px;
+    }
+
+    .skill-card {
+      max-width: 1200px;
+      margin: 0 auto 1.5rem;
+      padding: 2rem 2.5rem;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+      transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+      display: grid;
+      grid-template-columns: 60px 1fr;
+      gap: 1.5rem;
+      align-items: center;
+      opacity: 0;
+      transform: translateY(40px);
+    }
+
+    .skill-card.reveal {
+      opacity: 0;
+      transform: translateY(40px);
+    }
+
+    .skill-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .skill-card:nth-child(2).visible {
+      animation-delay: 0.1s;
+    }
+
+    .skill-card:nth-child(3).visible {
+      animation-delay: 0.2s;
+    }
+
+    .skill-card:nth-child(4).visible {
+      animation-delay: 0.3s;
+    }
+
+    .skill-card:nth-child(5).visible {
+      animation-delay: 0.4s;
+    }
+
+    .skill-card:nth-child(6).visible {
+      animation-delay: 0.5s;
+    }
+
+    .skill-card:nth-child(7).visible {
+      animation-delay: 0.6s;
+    }
+
+    .skill-card:nth-child(8).visible {
+      animation-delay: 0.7s;
+    }
+
+    .skill-card:nth-child(9).visible {
+      animation-delay: 0.8s;
+    }
+
+    .skill-card:hover {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(100, 150, 255, 0.3);
+      transform: translateY(-8px);
+      box-shadow: 0 20px 60px rgba(100, 150, 255, 0.15);
+    }
+
+    .skill-icon {
+      font-size: 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, rgba(100, 150, 255, 0.2), rgba(150, 100, 255, 0.1));
+      border-radius: 12px;
+      color: #b9c5ff;
+      transition: all 0.4s ease;
+      flex-shrink: 0;
+    }
+
+    .skill-card:hover .skill-icon {
+      background: linear-gradient(135deg, rgba(100, 150, 255, 0.4), rgba(150, 100, 255, 0.2));
+      transform: scale(1.1);
+    }
+
+    .skill-icon i {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .skill-card:nth-child(2) .skill-icon {
+      animation-delay: 0.1s;
+    }
+
+    .skill-card:nth-child(3) .skill-icon {
+      animation-delay: 0.2s;
+    }
+
+    .skill-card:nth-child(4) .skill-icon {
+      animation-delay: 0.3s;
+    }
+
+    .skill-card:nth-child(5) .skill-icon {
+      animation-delay: 0.4s;
+    }
+
+    .skill-card:nth-child(6) .skill-icon {
+      animation-delay: 0.5s;
+    }
+
+    .skill-card:nth-child(7) .skill-icon {
+      animation-delay: 0.6s;
+    }
+
+    .skill-name {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 0.4rem;
+    }
+
+    .skill-desc {
+      font-size: 0.95rem;
+      color: #c0c0c0;
+      line-height: 1.6;
+      font-weight: 300;
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0px);
+      }
+
+      50% {
+        transform: translateY(-12px);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .skill-card {
+        grid-template-columns: 1fr;
+        padding: 1.5rem;
+        gap: 1rem;
+      }
+
+      .skill-icon {
+        width: 50px;
+        height: 50px;
+        font-size: 2rem;
+        justify-self: start;
+      }
+
+      .skills-showcase {
+        padding: 4rem 0;
+      }
+
+      .skills-title {
+        margin-bottom: 3rem;
+      }
+
+      .intro-section {
+        grid-template-columns: 1fr;
+        padding: 2.5rem;
+        gap: 2rem;
+        margin-bottom: 3rem;
+      }
+
+      .intro-section::before {
+        width: 250px;
+        height: 250px;
+        right: -15%;
+        top: -30%;
+      }
+
+      .intro-icon {
+        width: 100px;
+        height: 120px;
+        font-size: 3rem;
+        border-radius: 20px;
+        margin: 0 auto;
+      }
+
+      .intro-content {
+        text-align: center;
+        gap: 1rem;
+      }
+
+      .intro-title {
+        font-size: 2rem;
+      }
+
+      .intro-info {
+        grid-template-columns: 1fr;
+        gap: 1rem 1rem;
+        margin-top: 1.5rem;
+      }
+
+      .info-label {
+        font-size: 0.85rem;
+      }
+
+      .info-value {
+        font-size: 1rem;
+      }
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 0.9rem;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .pill .icon-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.25);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      color: #000;
+      font-weight: 700;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .title {
+      font-size: clamp(4rem, 12vw, 8rem);
+      font-weight: 300;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 3rem;
+      color: #ffffff;
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2rem;
+      max-width: 900px;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 1s ease, transform 1s ease;
+    }
+
+    .hero-copy.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hero-title .line {
+      display: block;
+      opacity: 0;
+      transform: translateY(14px);
+      filter: blur(10px);
+      color: #ffffff;
+      margin-bottom: 0.15em;
+      font-weight: 300;
+    }
+
+    .hero-copy.visible .hero-title .line {
+      animation: blurTextReveal 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .hero-title .line .blur-word {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(8px);
+      filter: blur(8px);
+    }
+
+    .hero-copy.visible .hero-title .line .blur-word {
+      animation: blurTextReveal 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .vp-token {
+      display: inline-block;
+      transform-origin: center bottom;
+      transition: font-variation-settings 140ms linear, font-weight 140ms linear, transform 140ms linear, opacity 140ms linear;
+      will-change: font-variation-settings, font-weight, transform, opacity;
+    }
+
+    @keyframes blurTextReveal {
+      from {
+        opacity: 0;
+        filter: blur(10px);
+        transform: translateY(14px);
+      }
+
+      to {
+        opacity: 1;
+        filter: blur(0);
+        transform: translateY(0);
+      }
+    }
+
+    .hero-title .line:nth-child(1) {
+      animation-delay: 0.1s;
+      font-weight: 200;
+    }
+
+    .hero-title .line:nth-child(2) {
+      animation-delay: 0.2s;
+      font-weight: 300;
+    }
+
+    .hero-title .line:nth-child(3) {
+      animation-delay: 0.3s;
+      font-weight: 600;
+    }
+
+    .hero-title .line:nth-child(4) {
+      animation-delay: 0.4s;
+      font-weight: 700;
+    }
+
+    .subtitle {
+      font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+      color: #ffffff;
+      line-height: 1.8;
+      opacity: 0;
+      transform: translateY(15px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+      font-weight: 300;
+    }
+
+    .hero-copy.visible .subtitle {
+      opacity: 1;
+      transform: translateY(0);
+      transition-delay: 0.5s;
+    }
+
+    .hero-content {
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .hero-content.fade-out {
+      opacity: 0;
+      transform: translateY(-30px);
+    }
+
+    .selection-screen {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 90;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.8s ease, visibility 0s 0.8s;
+      display: flex;
+      gap: 3rem;
+      pointer-events: none;
+    }
+
+    .selection-screen.show {
+      pointer-events: auto;
+    }
+
+    .selection-screen.show {
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.8s ease, visibility 0s 0s;
+    }
+
+    .selection-btn {
+      padding: 3rem 4rem;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #fff;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
+      border: 3px solid rgba(255, 255, 255, 0.2);
+      border-radius: 20px;
+      cursor: pointer;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      backdrop-filter: blur(15px);
+      min-width: 280px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .selection-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+      transition: left 0.5s ease;
+    }
+
+    .selection-btn:hover::before {
+      left: 100%;
+    }
+
+    .selection-btn:hover {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.08));
+      border-color: rgba(255, 255, 255, 0.6);
+      transform: translateY(-8px) scale(1.05);
+      box-shadow: 0 20px 50px rgba(100, 150, 255, 0.5), 0 0 30px rgba(100, 150, 255, 0.3);
+    }
+
+    .btn-icon {
+      font-size: 4rem;
+      margin-bottom: 1rem;
+      filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.5));
+    }
+
+    .btn-title {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .btn-subtitle {
+      font-size: 1rem;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.6);
+      text-transform: none;
+    }
+
+    .about-container {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.9);
+      width: 70vw;
+      min-height: 70vh;
+      max-height: 90vh;
+      background: rgba(0, 0, 0, 0.4);
+      border: 2px solid rgba(255, 255, 255, 0.15);
+      border-radius: 16px;
+      backdrop-filter: blur(20px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.8s ease, transform 0.8s ease, visibility 0s 0.8s;
+      padding: 5rem 3rem 3rem 3rem;
+      overflow-y: auto;
+      z-index: 100;
+      pointer-events: auto;
+    }
+
+    .about-container.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translate(-50%, -50%) scale(1);
+      transition: opacity 0.8s ease, transform 0.8s ease, visibility 0s 0s;
+    }
+
+    .back-btn {
+      position: absolute;
+      top: 2rem;
+      left: 2rem;
+      padding: 0.75rem 1.5rem;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #fff;
+      background: rgba(0, 0, 0, 0.6);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      z-index: 10;
+      backdrop-filter: blur(10px);
+    }
+
+    .back-btn:hover {
+      background: rgba(0, 0, 0, 0.8);
+      border-color: rgba(255, 255, 255, 0.6);
+      transform: translateX(-2px);
+    }
+
+    .about-content {
+      margin-top: 1rem;
+    }
+
+    .about-content h1 {
+      font-size: 3rem;
+      margin-bottom: 2rem;
+    }
+
+    .about-section {
+      margin-bottom: 2.5rem;
+    }
+
+    .about-section h2 {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+      color: rgba(100, 150, 255, 1);
+    }
+
+    .about-section p {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: #ccc;
+      margin-bottom: 1rem;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .skill-item {
+      padding: 1rem;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    .portfolio-section {
+      padding: 6rem 2rem;
+      max-width: 1400px;
+      margin: 0 auto;
+      position: relative;
+      min-height: 100vh;
+    }
+
+    .portfolio-header {
+      margin-top: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .portfolio-header h2 {
+      font-size: 2.5rem;
+      margin-bottom: 1.5rem;
+      color: #fff;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 1rem;
+      border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .tab {
+      padding: 1rem 2rem;
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: #888;
+      background: none;
+      border: none;
+      border-bottom: 3px solid transparent;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      bottom: -2px;
+    }
+
+    .tab:hover {
+      color: #fff;
+    }
+
+    .tab.active {
+      color: #fff;
+      border-bottom-color: #fff;
+    }
+
+    .tab-content {
+      flex: 1;
+      overflow: hidden;
+      padding-top: 2rem;
+      display: none;
+      min-height: 700px;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    .projects-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-auto-rows: 1fr;
+      gap: 2rem;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    @media (max-width: 900px) {
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .project-card {
+      position: relative;
+      width: 100%;
+      min-height: 480px;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.05);
+      border: 2px solid rgba(255, 255, 255, 0.15);
+      border-radius: 20px;
+      padding: 0;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transform: none;
+      opacity: 1;
+    }
+
+    .project-card:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .project-card.center {
+      z-index: 10;
+      transform: translateX(0) scale(1) rotateY(0deg);
+      opacity: 1;
+    }
+
+    .project-card.dragging {
+      transition: none;
+    }
+
+    .project-card.left-1 {
+      z-index: 9;
+      transform: translateX(-300px) scale(0.85) rotateY(25deg);
+      opacity: 0.7;
+    }
+
+    .project-card.left-2 {
+      z-index: 8;
+      transform: translateX(-500px) scale(0.7) rotateY(35deg);
+      opacity: 0.4;
+    }
+
+    .project-card.right-1 {
+      z-index: 9;
+      transform: translateX(300px) scale(0.85) rotateY(-25deg);
+      opacity: 0.7;
+    }
+
+    .project-card.right-2 {
+      z-index: 8;
+      transform: translateX(500px) scale(0.7) rotateY(-35deg);
+      opacity: 0.4;
+    }
+
+    .project-card.hidden {
+      z-index: 1;
+      transform: translateX(0) scale(0.5);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .project-image {
+      width: 100%;
+      height: 240px;
+      background: linear-gradient(135deg, rgba(100, 100, 255, 0.3), rgba(200, 100, 255, 0.3));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .project-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .project-image img.fit-contain {
+      object-fit: contain;
+      padding: 1rem;
+      background: radial-gradient(circle at top, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.02) 55%, rgba(0, 0, 0, 0) 100%);
+    }
+
+    .project-image::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0) 38%);
+      pointer-events: none;
+    }
+
+    .project-content {
+      padding: 1.5rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.75rem;
+      color: #fff;
+    }
+
+    .project-tag {
+      display: inline-block;
+      padding: 0.4rem 1rem;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      font-size: 0.875rem;
+      margin-bottom: 1rem;
+      color: #aaa;
+      align-self: flex-start;
+    }
+
+    .project-description {
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: #ccc;
+      margin-bottom: 1rem;
+      flex: 1;
+    }
+
+    .project-tech {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .tech-tag {
+      padding: 0.5rem 1rem;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      font-size: 0.875rem;
+      color: #aaa;
+    }
+
+    .carousel-nav {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 1rem;
+      z-index: 20;
+    }
+
+    .nav-btn {
+      padding: 0.75rem 2rem;
+      background: rgba(255, 255, 255, 0.05);
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      border-radius: 50px;
+      color: #fff;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.4);
+    }
+
+    .scroll-btn {
+      margin-top: 3rem;
+      padding: 1rem 2.5rem;
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: #fff;
+      background: rgba(255, 255, 255, 0.05);
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(10px);
+    }
+
+    .scroll-btn:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.4);
+      transform: translateY(-2px);
+    }
+
+    .detail-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.9);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .detail-modal.show {
+      display: flex;
+      opacity: 1;
+    }
+
+    .detail-content {
+      width: 80vw;
+      max-width: 900px;
+      min-height: 50vh;
+      max-height: 85vh;
+      background: rgba(20, 20, 20, 0.95);
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      border-radius: 20px;
+      padding: 3rem;
+      overflow-y: auto;
+      transform: scale(0.9);
+      transition: transform 0.3s ease;
+    }
+
+    .detail-modal.show .detail-content {
+      transform: scale(1);
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      width: 40px;
+      height: 40px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      color: #fff;
+      font-size: 1.5rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+    }
+
+    .close-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+      transform: rotate(90deg);
+    }
+
+    .detail-header {
+      margin-bottom: 2rem;
+    }
+
+    .detail-image {
+      width: 100%;
+      min-height: 400px;
+      background: linear-gradient(135deg, rgba(100, 100, 255, 0.3), rgba(200, 100, 255, 0.3));
+      border-radius: 12px;
+      margin-bottom: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 1.5rem;
+    }
+
+    .detail-image img {
+      width: 100%;
+      height: auto;
+      max-height: 70vh;
+      object-fit: contain;
+      border-radius: 12px;
+    }
+
+    .detail-gallery {
+      position: relative;
+      margin-top: 2rem;
+    }
+
+    .detail-gallery-track {
+      display: flex;
+      gap: 1rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      padding: 0.5rem 0;
+      scrollbar-width: none;
+    }
+
+    .detail-gallery-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .detail-gallery-item {
+      flex: 0 0 min(280px, 70vw);
+      scroll-snap-align: center;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.04);
+      padding: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .detail-gallery-item img {
+      width: 100%;
+      height: auto;
+      max-height: 70vh;
+      object-fit: contain;
+      border-radius: 12px;
+    }
+
+    .detail-gallery-nav {
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+
+    .detail-gallery-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      cursor: pointer;
+      font-size: 1.1rem;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .detail-gallery-btn:hover {
+      background: rgba(255, 255, 255, 0.14);
+      transform: translateY(-1px);
+    }
+
+    .detail-body h2 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .detail-body p {
+      font-size: 1.125rem;
+      line-height: 1.8;
+      color: #ccc;
+      margin-bottom: 2rem;
+    }
+  </style>
+</head>
+
+<body>
+  <canvas id="smokey-fluid-canvas"></canvas>
+
+  <div class="content">
+    <header class="hero">
+      <div class="hero-grid">
+        <div class="hero-content hero-copy" id="heroContent">
+          <h1 class="title hero-title" id="heroTitleReactRoot"></h1>
+          <p class="subtitle">아이디어를 빠르게 구현하고, 사용자 경험을 집요하게 다듬으며 팀과 함께 배우는 과정을 좋아합니다.</p>
+          <button class="scroll-btn" onclick="scrollToNextSection()">down ↓</button>
+        </div>
+        <div class="hero-memoji">
+          <div class="memoji-container">
+            <img src="img/memoji.png" alt="최태욱 memoji" />
+            <div class="memoji-glow"></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="skills-showcase">
+      <div class="intro-section reveal">
+        <div class="intro-icon">
+          <img src="img/memoji.png" alt="최태욱" class="intro-memoji" />
+        </div>
+        <div class="intro-content">
+          <h2 class="intro-title">최태욱</h2>
+          <div class="intro-info">
+            <div class="info-item">
+              <span class="info-label">생년월일</span>
+              <span class="info-value">1994.01.07</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">연락처</span>
+              <span class="info-value">010-9140-4618</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">이메일</span>
+              <span class="info-value">fkdldjs4618@gmail.com</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">학력</span>
+              <span class="info-value">조선대학교 컴퓨터공학과</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">군경력</span>
+              <span class="info-value">공군 병 731기</span>
+            </div>
+            <div class="info-item">
+              <span class="info-label">인스타그램</span>
+              <span class="info-value">@woogi_wrold</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="skills-title reveal">이런것들을 해봤습니다.</h2>
+
+      <div class="skill-card reveal">
+        <div class="skill-icon"><i class="fas fa-mobile-alt"></i></div>
+        <div>
+          <h3 class="skill-name">주도적인 iOS 앱 개발</h3>
+          <p class="skill-desc">아이디어부터 배포까지 전체 개발 사이클을 주도적으로 진행합니다. 사용자를 만족시키는 앱을 만드는 것이 목표입니다.</p>
+        </div>
+      </div>
+
+      <div class="skill-card reveal">
+        <div class="skill-icon"><i class="fas fa-palette"></i></div>
+        <div>
+          <h3 class="skill-name">UIKit으로 세밀한 화면 구성</h3>
+          <p class="skill-desc">UIKit의 강력한 기능을 활용해 복잡한 인터페이스를 구성합니다. 픽셀 단위의 세밀한 조정으로 완벽한 UI를 만듭니다.</p>
+        </div>
+      </div>
+
+      <div class="skill-card reveal">
+        <div class="skill-icon"><i class="fas fa-wifi"></i></div>
+        <div>
+          <h3 class="skill-name">BLE 블루투스 통신</h3>
+          <p class="skill-desc">Core Bluetooth 프레임워크를 통해 블루투스 기기와 통신합니다. 하드웨어와 앱의 완벽한 연결을 구현합니다.</p>
+        </div>
+      </div>
+
+      <div class="skill-card reveal">
+        <div class="skill-icon"><i class="fas fa-film"></i></div>
+        <div>
+          <h3 class="skill-name">FFmpeg 기반 멀티미디어 처리</h3>
+          <p class="skill-desc">음악과 영상을 전문적으로 편집하고 변환합니다. 복잡한 미디어 작업도 빠르고 효율적으로 처리합니다.</p>
+        </div>
+      </div>
+
+      <div class="skill-card reveal">
+        <div class="skill-icon"><i class="fas fa-box"></i></div>
+        <div>
+          <h3 class="skill-name">CocoaPods와 라이브러리 관리</h3>
+          <p class="skill-desc">Alamofire, Realm 등 다양한 라이브러리를 활용해 개발 생산성을 높입니다. 의존성을 효율적으로 관리합니다.</p>
+        </div>
+      </div>
+
+      <div class="skill-card reveal">
+        <div class="skill-icon"><i class="fas fa-globe"></i></div>
+        <div>
+          <h3 class="skill-name">Alamofire를 통한 네트워크 통신</h3>
+          <p class="skill-desc">RESTful API와의 통신을 우아하게 처리합니다. 에러 처리와 데이터 관리를 견고하게 구현합니다.</p>
+        </div>
+      </div>
+
+      <div class="skill-card reveal">
+        <div class="skill-icon"><i class="fas fa-rocket"></i></div>
+        <div>
+          <h3 class="skill-name">앱스토어 배포 및 운영</h3>
+          <p class="skill-desc">TestFlight를 통한 베타 배포부터 정식 배포까지 전체 프로세스를 관리합니다. 버전 관리와 업데이트 전략을 효율적으로 수립합니다.</p>
+        </div>
+      </div>
+
+      <div class="skill-card reveal">
+        <div class="skill-icon"><i class="fas fa-gavel"></i></div>
+        <div>
+          <h3 class="skill-name">앱스토어 심사 및 리젝 대응</h3>
+          <p class="skill-desc">Apple의 가이드라인을 정확히 이해하고 준수합니다. 리젝 사유를 신속하게 분석하고 개선하여 재심사를 요청합니다.</p>
+        </div>
+      </div>
+
+      <div class="skill-card reveal">
+        <div class="skill-icon"><i class="fas fa-link"></i></div>
+        <div>
+          <h3 class="skill-name">WebView와 APP 통신 브릿징</h3>
+          <p class="skill-desc">WebView와 네이티브 APP 간의 양방향 통신을 구현합니다. JavaScript 인터페이스를 통해 웹과 앱 간의 데이터 교환 및 기능 연동을 안정적으로
+            처리합니다.</p>
+        </div>
+      </div>
+
+      <div class="skill-card reveal">
+        <div class="skill-icon"><i class="fas fa-shield-alt"></i></div>
+        <div>
+          <h3 class="skill-name">앱 보안·인증 시스템 구축</h3>
+          <p class="skill-desc">Stealien 난독화, 드림시큐리티, 이데아텍 기반의 다층 보안·인증 체계를 구축합니다. RN과 Native 환경 모두에서 안정적으로 동작하도록 SDK
+            튜닝·최적화부터 테스트·배포까지 직접 진행합니다.</p>
+        </div>
+      </div>
+
+    </section>
+
+    <section class="portfolio-section" id="portfolioContainer">
+      <div class="portfolio-header">
+        <h2>Project</h2>
+      </div>
+      <div class="projects-grid" id="projectsGrid"></div>
+    </section>
+
+    <div class="detail-modal" id="detailModal">
+      <div class="detail-content">
+        <button class="close-btn" onclick="closeDetail()">×</button>
+        <div class="detail-header">
+          <div class="detail-image"></div>
+        </div>
+        <div class="detail-body"></div>
+      </div>
+    </div>
+
+    <script type="module">
+      import React from "https://esm.sh/react@18.3.1";
+      import { createRoot } from "https://esm.sh/react-dom@18.3.1/client";
+
+      function HeroBlurText({ lines }) {
+        const lineDelay = 0.49;
+        const wordDelay = 0.49;
+
+        return React.createElement(
+          React.Fragment,
+          null,
+          lines.map((line, lineIndex) => {
+            const words = line.trim().split(/\s+/).filter(Boolean);
+
+            return React.createElement(
+              'span',
+              { className: 'line', key: `${line}-${lineIndex}` },
+              words.map((word, wordIndex) => React.createElement(
+                React.Fragment,
+                { key: `${word}-${lineIndex}-${wordIndex}` },
+                React.createElement('span', {
+                  className: 'blur-word',
+                  style: { animationDelay: `${(lineIndex * lineDelay) + (wordIndex * wordDelay)}s` }
+                }, word),
+                wordIndex < words.length - 1 ? ' ' : null
+              ))
+            );
+          })
+        );
+      }
+
+      const heroTitleRoot = document.getElementById('heroTitleReactRoot');
+      if (heroTitleRoot) {
+        const heroLines = ['안녕하세요', '성장을 즐기는', 'IOS 개발자', '최태욱입니다.'];
+        createRoot(heroTitleRoot).render(React.createElement(HeroBlurText, { lines: heroLines }));
+      }
+    </script>
+
+    <script type="module">
+      import { initFluid } from "https://cdn.jsdelivr.net/npm/smokey-fluid-cursor@latest/dist/index.mjs";
+
+      // 라이브러리 초기화
+      initFluid({
+        canvas: '#smokey-fluid-canvas'
+      });
+
+      window.addEventListener("DOMContentLoaded", () => {
+        setupFluidBoundaryInteraction();
+      });
+
+      function setupFluidBoundaryInteraction() {
+        const canvas = document.getElementById('smokey-fluid-canvas');
+        const portfolioContainer = document.getElementById('portfolioContainer');
+
+        let animationFrameId = null;
+
+        // Draw boundary effect
+        function drawBoundary() {
+          const rect = container.getBoundingClientRect();
+
+          // Clear only the boundary area
+          const padding = 15;
+          const x = rect.left;
+          const y = rect.top;
+          const width = rect.width;
+          const height = rect.height;
+          const radius = 16;
+
+          // Draw glowing boundary when mouse is near
+          ctx.save();
+          ctx.strokeStyle = `rgba(100, 150, 255, 0.3)`;
+          ctx.lineWidth = 2;
+          ctx.shadowBlur = 10;
+          ctx.shadowColor = `rgba(100, 150, 255, 0.4)`;
+
+          // Rounded rectangle
+          ctx.beginPath();
+          ctx.moveTo(x + radius, y);
+          ctx.lineTo(x + width - radius, y);
+          ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+          ctx.lineTo(x + width, y + height - radius);
+          ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+          ctx.lineTo(x + radius, y + height);
+          ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+          ctx.lineTo(x, y + radius);
+          ctx.quadraticCurveTo(x, y, x + radius, y);
+          ctx.closePath();
+          ctx.stroke();
+
+          ctx.restore();
+        }
+
+        // Enhanced mouse tracking for fluid reflection effect at boundary
+        document.addEventListener('mousemove', (e) => {
+          const mouseX = e.clientX;
+          const mouseY = e.clientY;
+
+          // Determine active container
+          const container = portfolioContainer.classList.contains('show')
+            ? portfolioContainer
+            : null;
+
+          if (!container) return;
+
+          const rect = container.getBoundingClientRect();
+
+          // Calculate distance to container border edges
+          const distToLeft = Math.max(0, rect.left - mouseX);
+          const distToRight = Math.max(0, mouseX - rect.right);
+          const distToTop = Math.max(0, rect.top - mouseY);
+          const distToBottom = Math.max(0, mouseY - rect.bottom);
+
+          const minDist = Math.min(distToLeft, distToRight, distToTop, distToBottom);
+          const boundaryZone = 100; // pixels from boundary
+
+          // Reflect effect when cursor approaches boundary
+          // if (minDist < boundaryZone && minDist > 0) {
+          //   const intensity = 1 - (minDist / boundaryZone);
+
+          //   // Enhanced reflection/glow when hitting boundary
+          //   canvas.style.filter = `
+          //     brightness(${1 + intensity * 0.5}) 
+          //     contrast(${1 + intensity * 0.6})
+          //     drop-shadow(0 0 ${30 * intensity}px rgba(100, 150, 255, ${0.5 * intensity}))
+          //   `;
+
+          // } else {
+          //   canvas.style.filter = 'brightness(1) contrast(1) drop-shadow(0 0 0px rgba(100, 150, 255, 0))';
+          // }
+        });
+      }
+
+      window.scrollToNextSection = function () {
+        const skillsShowcase = document.querySelector('.skills-showcase');
+        if (skillsShowcase) {
+          skillsShowcase.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+
+      window.showSelection = function () {
+        const heroContent = document.getElementById('heroContent');
+        const selectionScreen = document.getElementById('selectionScreen');
+
+        // Hero content fade out
+        heroContent.classList.add('fade-out');
+
+        // Selection screen fade in
+        setTimeout(() => {
+          selectionScreen.classList.add('show');
+        }, 400);
+      }
+
+      window.showPortfolio = function () {
+        // Portfolio is now part of main content, no action needed
+      }
+
+      window.goBackToSelection = function () {
+        // No longer needed as portfolio is inline
+      }
+
+      let allProjects = [];
+
+
+      // Load projects from JSON
+      async function loadProjects() {
+        try {
+          const response = await fetch('projects.json');
+          if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+          }
+          const data = await response.json();
+          if (Array.isArray(data) && data.length) {
+            allProjects = data;
+          } else {
+            allProjects = defaultProjects;
+          }
+          renderProjectCards();
+        } catch (error) {
+          console.error('Failed to load projects, using fallback:', error);
+          allProjects = defaultProjects;
+          renderProjectCards();
+        }
+      }
+
+      // Render project cards dynamically into grid
+      function renderProjectCards() {
+        const grid = document.getElementById('projectsGrid');
+        if (!grid) return;
+        grid.innerHTML = '';
+
+        allProjects.forEach((project, index) => {
+          const card = createProjectCard(project, index);
+          grid.appendChild(card);
+        });
+
+        observeRevealElements();
+      }
+
+      function createProjectCard(project, index) {
+        const card = document.createElement('div');
+        card.className = 'project-card reveal';
+        card.dataset.index = index;
+        card.dataset.projectId = project.id;
+
+        const imageClass = project.thumbnailMode === 'contain' ? 'fit-contain' : '';
+        const imageHtml = project.thumbnail
+          ? `<img src="${project.thumbnail}" alt="${project.title} thumbnail" class="${imageClass}">`
+          : '<div style="width:100%;height:100%;background:linear-gradient(135deg, rgba(100, 100, 255, 0.3), rgba(200, 100, 255, 0.3));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;">No Image</div>';
+
+        card.innerHTML = `
+          <div class="project-image">${imageHtml}</div>
+          <div class="project-content">
+            <span class="project-tag">${project.category}</span>
+            <h3>${project.title}</h3>
+            <p class="project-description">${project.shortDescription}</p>
+            <div class="project-tech">
+              ${(project.techStack || []).map(tech => `<span class="tech-tag">${tech}</span>`).join('')}
+            </div>
+          </div>
+        `;
+
+        card.addEventListener('click', () => {
+          const projectData = allProjects[index];
+          if (projectData) {
+            showDetail(projectData);
+          }
+        });
+
+        return card;
+      }
+
+
+      let revealObserver = null;
+
+      document.addEventListener('DOMContentLoaded', () => {
+        setupRevealAnimations();
+        loadProjects();
+        initVariableProximity();
+        const hero = document.getElementById('heroContent');
+        if (hero) {
+          hero.classList.add('visible');
+        }
+      });
+
+      function initVariableProximity() {
+        const root = document.querySelector('.content');
+        if (!root) return;
+
+        const state = {
+          tokens: [],
+          mouseX: window.innerWidth / 2,
+          mouseY: window.innerHeight / 2,
+          rafId: 0,
+          measureRafId: 0
+        };
+
+        const isSkippableParent = (parent) => {
+          if (!parent) return true;
+          const tag = parent.tagName;
+          if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'NOSCRIPT' || tag === 'TEXTAREA' || tag === 'INPUT') return true;
+          if (parent.closest('[data-vp-ignore="true"]')) return true;
+          return false;
+        };
+
+        const tokenizeTextNode = (textNode) => {
+          const text = textNode.nodeValue;
+          const parent = textNode.parentElement;
+          if (!text || !text.trim() || isSkippableParent(parent) || parent.classList.contains('vp-token')) return;
+
+          const parts = text.split(/(\s+)/);
+          const fragment = document.createDocumentFragment();
+
+          parts.forEach((part) => {
+            if (!part) return;
+            if (/^\s+$/.test(part)) {
+              fragment.appendChild(document.createTextNode(part));
+              return;
+            }
+            const token = document.createElement('span');
+            token.className = 'vp-token';
+            token.textContent = part;
+            fragment.appendChild(token);
+          });
+
+          textNode.parentNode.replaceChild(fragment, textNode);
+        };
+
+        const processTextNodes = (target) => {
+          const walker = document.createTreeWalker(target, NodeFilter.SHOW_TEXT);
+          const textNodes = [];
+          while (walker.nextNode()) {
+            textNodes.push(walker.currentNode);
+          }
+          textNodes.forEach(tokenizeTextNode);
+          state.tokens = Array.from(root.querySelectorAll('.vp-token'));
+          queueMeasure();
+          queueRender();
+        };
+
+        const measureTokenCenters = () => {
+          state.tokens.forEach((token) => {
+            const rect = token.getBoundingClientRect();
+            token._vpX = rect.left + (rect.width * 0.5);
+            token._vpY = rect.top + (rect.height * 0.5);
+          });
+          state.measureRafId = 0;
+        };
+
+        const queueMeasure = () => {
+          if (state.measureRafId) return;
+          state.measureRafId = requestAnimationFrame(measureTokenCenters);
+        };
+
+        const renderProximity = () => {
+          const radius = 220;
+          state.tokens.forEach((token) => {
+            const dx = (token._vpX ?? 0) - state.mouseX;
+            const dy = (token._vpY ?? 0) - state.mouseY;
+            const distance = Math.hypot(dx, dy);
+            const linear = Math.max(0, 1 - (distance / radius));
+            const eased = linear * linear * (3 - (2 * linear));
+            const weight = Math.round(340 + (eased * 520));
+            const slant = (eased * -8).toFixed(2);
+            const scale = (1 + (eased * 0.07)).toFixed(3);
+            const opacity = (0.62 + (eased * 0.38)).toFixed(3);
+
+            token.style.fontVariationSettings = `'wght' ${weight}, 'slnt' ${slant}`;
+            token.style.fontWeight = String(weight);
+            token.style.transform = `translateZ(0) scale(${scale})`;
+            token.style.opacity = opacity;
+          });
+          state.rafId = 0;
+        };
+
+        const queueRender = () => {
+          if (state.rafId) return;
+          state.rafId = requestAnimationFrame(renderProximity);
+        };
+
+        root.addEventListener('mousemove', (event) => {
+          state.mouseX = event.clientX;
+          state.mouseY = event.clientY;
+          queueRender();
+        });
+
+        root.addEventListener('mouseleave', () => {
+          state.mouseX = -9999;
+          state.mouseY = -9999;
+          queueRender();
+        });
+
+        window.addEventListener('resize', () => {
+          queueMeasure();
+          queueRender();
+        });
+
+        window.addEventListener('scroll', () => {
+          queueMeasure();
+          queueRender();
+        }, { passive: true });
+
+        const observer = new MutationObserver((mutations) => {
+          let shouldProcess = false;
+          mutations.forEach((mutation) => {
+            if (mutation.addedNodes.length > 0) {
+              shouldProcess = true;
+            }
+          });
+          if (shouldProcess) {
+            processTextNodes(root);
+          }
+        });
+
+        observer.observe(root, { childList: true, subtree: true });
+        processTextNodes(root);
+      }
+
+      function setupRevealAnimations() {
+        revealObserver = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+            }
+          });
+        }, { threshold: 0.2 });
+
+        observeRevealElements();
+      }
+
+      function observeRevealElements() {
+        if (!revealObserver) return;
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+      }
+
+      function showDetail(project) {
+        const modal = document.getElementById('detailModal');
+        const detailContent = modal.querySelector('.detail-body');
+        const detailImage = modal.querySelector('.detail-image');
+        const primaryImage = project.thumbnail || ((project.images && project.images.length > 0) ? project.images[0] : null);
+        const galleryImages = project.images ? project.images.slice(0, 6) : [];
+
+        // Top area: keep the representative thumbnail/icon as the main image.
+        if (primaryImage) {
+          detailImage.innerHTML = `<img src="${primaryImage}" alt="${project.title}">`;
+        } else {
+          detailImage.innerHTML = '<div style="width:100%;height:100%;border-radius:12px;background:linear-gradient(135deg, rgba(100, 100, 255, 0.3), rgba(200, 100, 255, 0.3))"></div>';
+        }
+
+        // Body: app screenshots in a horizontal slider.
+        const gallery = (galleryImages.length > 0)
+          ? `<div class="detail-gallery">
+              <div class="detail-gallery-track" id="detailGalleryTrack">
+                ${galleryImages.map(img => `<div class="detail-gallery-item"><img src="${img}" alt="${project.title} screenshot"></div>`).join('')}
+              </div>
+              <div class="detail-gallery-nav">
+                <button class="detail-gallery-btn" type="button" onclick="slideDetailGallery(-1)" aria-label="Previous screenshot">‹</button>
+                <button class="detail-gallery-btn" type="button" onclick="slideDetailGallery(1)" aria-label="Next screenshot">›</button>
+              </div>
+             </div>`
+          : '';
+
+        const stack = project.techStack || [];
+
+        // Helper to render sections if data exists
+        const featuresHtml = (project.features && project.features.length > 0)
+          ? `<div style="margin-top: 2rem;">
+               <h3 style="color:#fff; margin-bottom:1rem; font-size:1.5rem;">Key Features</h3>
+               <ul style="list-style:none; padding:0; color:#ccc; line-height:1.6;">
+                 ${project.features.map(f => `<li style="margin-bottom:0.5rem; padding-left:1.5rem; position:relative;"><span style="position:absolute; left:0; color:#6496ff;">✓</span> ${f}</li>`).join('')}
+               </ul>
+             </div>`
+          : '';
+
+        const troubleshootingHtml = (project.troubleshooting && project.troubleshooting.length > 0)
+          ? `<div style="margin-top: 2rem;">
+               <h3 style="color:#fff; margin-bottom:1rem; font-size:1.5rem;">Technical Challenges & Solutions</h3>
+               <div style="display:flex; flex-direction:column; gap:1.5rem;">
+                 ${project.troubleshooting.map(t => `
+                   <div style="background:rgba(255,255,255,0.05); padding:1.5rem; border-radius:12px; border-left: 4px solid #ff6b6b;">
+                     <h4 style="color:#ff9e9e; margin-bottom:0.5rem; font-size:1.1rem;">🛑 Problem: ${t.problem}</h4>
+                     <p style="color:#ddd; line-height:1.6; margin:0;">💡 <strong>Solution:</strong> ${t.solution}</p>
+                   </div>
+                 `).join('')}
+               </div>
+             </div>`
+          : '';
+
+        const learningsHtml = project.learnings
+          ? `<div style="margin-top: 2rem; background:rgba(100,150,255,0.1); padding:1.5rem; border-radius:12px; border:1px solid rgba(100,150,255,0.3);">
+               <h3 style="color:#fff; margin-bottom:0.5rem; font-size:1.2rem;">✨ Key Takeaways</h3>
+               <p style="color:#ccc; line-height:1.6; margin:0;">${project.learnings}</p>
+             </div>`
+          : '';
+
+        detailContent.innerHTML = `
+          <span class="project-tag">${project.category}</span>
+          <h2>${project.title}</h2>
+          <p>${project.fullDescription}</p>
+          
+          ${featuresHtml}
+          ${troubleshootingHtml}
+          ${learningsHtml}
+
+          ${gallery}
+          <div class="project-tech" style="margin-top:2rem;">
+            ${stack.map(t => `<span class="tech-tag">${t}</span>`).join('')}
+          </div>
+        `;
+
+        modal.classList.add('show');
+      }
+
+      window.slideDetailGallery = function (direction) {
+        const track = document.getElementById('detailGalleryTrack');
+        if (!track) return;
+        const item = track.querySelector('.detail-gallery-item');
+        const scrollAmount = item ? item.getBoundingClientRect().width + 16 : 320;
+        track.scrollBy({ left: scrollAmount * direction, behavior: 'smooth' });
+      }
+
+      window.closeDetail = function () {
+        document.getElementById('detailModal').classList.remove('show');
+      }
+
+      const defaultProjects = [
+        {
+          id: "lh-baro-native",
+          title: "LhQ플러스 홈픽스",
+          date: "2024.05",
+          category: "회사 프로젝트",
+          type: "Hybrid App",
+          fullDescription: "LH 분양·임대주택 입주민을 위한 사전점검, 방문 예약, A/S 접수 및 처리현황 조회 서비스를 iOS 중심으로 고도화한 프로젝트입니다. React Native와 Unity 기반 기능을 iOS 네이티브 레이어와 안정적으로 연결하는 동시에, 드림시큐리티·스틸리언·이데아텍 보안 모듈을 실제 서비스 흐름에 반영해 단말 무결성 점검, 위변조 대응, 안전한 통신·실행 환경 구성을 경험했습니다. 보안 요구사항이 많은 공공 주거 서비스 특성에 맞춰 앱 안정성, 사용자 인증 흐름, 장애 대응까지 함께 다뤘습니다.",
+          shortDescription: "공공 주거 서비스 앱에 보안 모듈과 네이티브 브릿지를 통합해 예약·A/S 흐름을 안정화한 iOS 프로젝트",
+          thumbnail: "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/e3/dc/ac/e3dcac74-6f31-7d0f-be15-d4170aac9705/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/400x400ia-75.webp",
+          thumbnailMode: "contain",
+          images: [
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/27/99/34/279934a6-e453-c6be-83a1-60dd32348ed2/001.png/600x1300bb-60.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/d0/6f/a9/d06fa9a3-31f4-01b2-4811-a7534f0fa0f0/002.png/600x1300bb-60.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/70/6a/71/706a7176-4417-23a3-566e-5ae53add9fff/003.png/600x1300bb-60.jpg"
+          ],
+          techStack: ["React Native", "Unity Engine", "C#", "Swift", "Objective-C", "DreamSecurity", "Stealien", "Ideatec", "SSL Pinning", "React Navigation", "Redux Toolkit"],
+          features: [
+            "드림시큐리티, 스틸리언, 이데아텍 계열 보안 모듈을 서비스 요구사항에 맞춰 앱 실행 흐름에 통합",
+            "React Native, Unity, iOS 네이티브 모듈 간 브릿지를 설계해 예약, 점검, A/S 기능을 하나의 앱 경험으로 연결",
+            "공공 서비스 특성에 맞춰 단말 보안 점검, 위변조 대응, 안전한 네트워크 처리 흐름을 실서비스에 반영"
+          ],
+          troubleshooting: [
+            {
+              problem: "보안 모듈이 동시에 개입하는 로그인·실행 구간에서 초기 로딩 지연과 예외 상황 대응이 복잡해짐",
+              solution: "모듈 초기화 순서와 네이티브 브릿지 호출 타이밍을 재정리하고, 실패 지점별 예외 처리와 사용자 안내 흐름을 분리해 보안 요구사항을 유지하면서도 체감 성능과 안정성을 함께 확보했습니다."
+            },
+            {
+              problem: "보안 솔루션, 네이티브 기능, 하이브리드 UI가 함께 동작하면서 기기별 동작 편차와 충돌 이슈가 발생",
+              solution: "드림시큐리티·스틸리언·이데아텍 모듈별 제약사항을 정리한 뒤 기기/OS별 분기 처리와 로그 기반 원인 추적 체계를 적용해 배포 이후 장애 대응 속도를 높였습니다."
+            }
+          ],
+          learnings: "이 프로젝트를 통해 단순 앱 개발을 넘어, 공공 서비스 수준의 보안 요구사항을 실제 제품에 녹여내는 경험을 쌓았습니다. 특히 드림시큐리티, 스틸리언, 이데아텍 기술을 실서비스에 적용하며 보안 모듈 연동, 예외 처리, 운영 안정성 확보를 함께 고려하는 개발 역량을 강화했습니다.",
+          externalUrl: "https://apps.apple.com/kr/app/lh-q-%ED%99%88%ED%94%BD%EC%8A%A4/id6670744440"
+        },
+        {
+          id: "willld-namdo",
+          title: "WILLLD(윌드):Namdo",
+          date: "2024.05",
+          category: "회사 프로젝트",
+          type: "iOS App",
+          fullDescription: "전남 문화·관광 메타버스 앱의 iOS 플랫폼 빌드와 기능 고도화를 담당했습니다. 특히 FFmpeg를 활용해 메타버스 공간 안에서 실시간 화상회의 기능을 구현한 경험을 강조할 수 있는 프로젝트로, 영상 스트림 처리와 네이티브 오디오·비디오 제어를 iOS 환경에 맞게 최적화했습니다. 또한 언리얼 엔진 기반 앱의 배포 안정화, 네이티브 브릿지 구현, 대용량 콘텐츠 운영까지 함께 맡아 서비스 완성도를 높였습니다.",
+          shortDescription: "FFmpeg 기반 화상회의 기능을 메타버스 앱에 구현하고 iOS 최적화·배포까지 담당한 프로젝트",
+          thumbnail: "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/04/fc/16/04fc167e-d824-6c20-5a80-1b9ed8ec0838/AppIcon-0-0-1x_U007emarketing-0-10-0-85-220.png/400x400ia-75.webp",
+          thumbnailMode: "contain",
+          images: [
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/67/f7/4e/67f74ef9-edc4-b528-97f4-17ff9a0b66b0/ac3221e9-63de-4bc7-afc0-569d9c6cbb71_3_6.7.png/1286x594bb-60.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/23/0e/d5/230ed550-c1ee-4a9b-8d42-90af07af971c/4113dc6e-7213-43dd-93f6-cc81f1c4de5c_2_6.7.png/1286x594bb-60.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/7b/5a/b0/7b5ab047-9ef3-bfe6-bee9-74372f6483f4/ca1438f0-748f-4007-bd4b-502959a8f1e3_4_6.7.png/1286x594bb-60.jpg"
+          ],
+          techStack: ["Unreal Engine 5", "C++", "Objective-C", "iOS SDK", "FFmpeg", "WebRTC", "CoreBluetooth", "Game Center"],
+          features: [
+            "FFmpeg 기반 실시간 화상회의 기능 구현 및 메타버스 공간 내 커뮤니케이션 경험 고도화",
+            "언리얼 엔진 5 기반 메타버스 콘텐츠의 iOS 렌더링·스트리밍 최적화",
+            "iOS 네이티브 결제(In-App Purchase) 및 소셜 로그인 연동",
+            "초대용량 앱(2GB+)의 효율적인 업데이트 시스템 구축"
+          ],
+          troubleshooting: [
+            {
+              problem: "메타버스 환경에서 화상회의 기능을 붙일 때 영상·음성 처리 지연과 기기 부하가 동시에 커짐",
+              solution: "FFmpeg 기반 인코딩/디코딩 파이프라인을 조정하고 iOS 네이티브 오디오 세션 제어를 함께 최적화해, 실시간 커뮤니케이션 품질과 앱 안정성을 균형 있게 확보했습니다."
+            },
+            {
+              problem: "앱 용량이 4GB를 초과하여 App Store OTA(LTE/5G) 다운로드 불가 이슈",
+              solution: "On-Demand Resources(ODR) 기술을 적용하여 초기 실행에 필요한 에셋만 번들에 포함시키고, 나머지 맵 데이터는 클라우드에서 비동기로 스트리밍 받아 설치 용량을 60% 절감했습니다."
+            },
+            {
+              problem: "언리얼 엔진에서 iOS 키보드 입력 시 UI 깨짐 현상",
+              solution: "iOS 네이티브 TextField를 오버레이(Overlay) 형태로 띄우는 커스텀 입력 핸들러를 C++과 Objective-C로 구현하여, 엔진 뷰포트와 네이티브 키보드 간의 충돌을 해결했습니다."
+            }
+          ],
+          learnings: "이 프로젝트를 통해 언리얼 엔진 기반 메타버스 앱에 FFmpeg 화상회의 기능을 실제 서비스 수준으로 녹여내는 경험을 쌓았습니다. 단순 렌더링 최적화를 넘어 실시간 미디어 처리, 네이티브 브릿지, iOS 배포 안정화까지 함께 다루며 복합적인 모바일 미디어 시스템 구현 역량을 강화했습니다.",
+          externalUrl: "https://apps.apple.com/kr/app/willld-%EC%9C%8C%EB%93%9C-namdo/id6478144505"
+        },
+        {
+          id: "jeonnam-young-farmer-metaverse",
+          title: "전남 청년 농업인 메타버스",
+          date: "2024.08",
+          category: "회사 프로젝트",
+          type: "iOS App",
+          fullDescription: "청년 농업인을 위한 메타버스 콘텐츠를 iOS 환경에 맞춰 빌드하고 서비스 안정화를 진행한 프로젝트입니다. 가상 공간 안에서 작물 재배 체험, 지역 정책 정보 탐색, 교육 콘텐츠 이용, 사용자 간 소통이 가능하도록 메타버스 흐름을 구성했고, iOS 디바이스에서 안정적으로 동작하도록 빌드·배포와 네이티브 연동 이슈를 정리했습니다. 농업 정보를 단순 조회가 아닌 체험형 콘텐츠로 전달하는 구조를 앱 수준에서 구현한 경험이 담긴 작업입니다.",
+          shortDescription: "청년 농업인을 위한 체험형 메타버스 콘텐츠를 iOS 앱으로 빌드·최적화한 프로젝트",
+          thumbnail: "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/74/71/d0/7471d0e4-2721-4614-3ca5-fff482c136d3/AppIcon-0-0-1x_U007emarketing-0-10-0-85-220.png/400x400ia-75.webp",
+          thumbnailMode: "contain",
+          images: [
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/9f/75/51/9f7551b2-9f66-bab0-4179-33ec3fc270d9/e1d332cf-e510-4357-a118-e7765eb9888a__U1102_U1162_U1107_U116e.png/1286x594bb-60.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/01/d6/9b/01d69b2a-4804-c085-f967-404d1fe573fc/1e83e808-2346-497a-954b-9b433f5942f1__U1110_U1173_U1105_U1162_U11a8_U1110_U116503.png/1286x594bb-60.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/b7/b5/db/b7b5db56-88af-5622-d464-5381dc1b2578/6147e281-cf12-46a0-801a-a3d06bccb914__U1109_U1173_U110f_U1173_U1105_U1175_U11ab_U1109_U1163_U11ba_2024-05-30_170521.png/1286x594bb-60.jpg",
+            "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/8f/88/47/8f884776-adb0-8e71-4f63-13d328caf499/e1db0791-659a-428d-9dfa-5b38e3a335fd__U1102_U1169_U11bc_U110b_U1165_U11b8_U1106_U1166_U1110_U1161_U1107_U1165_U1109_U1173Main_03.png/1286x594bb-60.jpg"
+          ],
+          techStack: ["Unreal Engine 5", "C++", "Objective-C", "iOS SDK", "AR/VR Content", "App Store Connect"],
+          features: [
+            "청년 농업인을 위한 체험형 작물 재배 메타버스 콘텐츠 제공",
+            "지역 정책·교육 정보와 커뮤니케이션 공간을 메타버스 내 동선으로 구성",
+            "iOS 기기에서 메타버스 콘텐츠가 안정적으로 동작하도록 빌드·배포 최적화"
+          ],
+          troubleshooting: [
+            {
+              problem: "메타버스 앱 특성상 고용량 리소스와 실시간 렌더링으로 인해 iOS 기기별 성능 편차가 크게 발생",
+              solution: "장면별 리소스 로딩 전략과 텍스처/오브젝트 품질 설정을 조정해 기기별 프레임 드랍과 메모리 사용량을 안정화했습니다."
+            },
+            {
+              problem: "체험형 농업 콘텐츠와 정보성 UI가 함께 들어가면서 터치 동선과 화면 전환이 복잡해짐",
+              solution: "메타버스 공간 이동 흐름과 정보 패널 진입 구조를 단순화해 사용자가 콘텐츠 체험과 정보 탐색을 자연스럽게 오갈 수 있도록 정리했습니다."
+            }
+          ],
+          learnings: "이 프로젝트를 통해 농업·정책 정보를 메타버스 콘텐츠로 구조화하고, 이를 iOS 앱으로 안정적으로 제공하는 경험을 쌓았습니다. 단순 빌드 작업을 넘어 콘텐츠 전달 방식, 사용자 동선, 디바이스 성능 최적화까지 함께 고려하는 메타버스 앱 개발 역량을 강화했습니다.",
+          externalUrl: "https://apps.apple.com/kr/app/%EC%A0%84%EB%82%A8-%EC%B2%AD%EB%85%84-%EB%86%8D%EC%97%85%EC%9D%B8-%EB%A9%94%ED%83%80%EB%B2%84%EC%8A%A4/id6503431213"
+        },
+        {
+          id: "ai-video-voice-edit",
+          title: "AI 영상·음성 지능형 편집 앱",
+          date: "2020.02",
+          category: "회사 프로젝트",
+          type: "iOS App",
+          fullDescription: "사용자의 미디어 자산에 AI가 추천하는 음원을 결합하는 멀티미디어 편집 플랫폼입니다. FFmpeg 라이브러리를 iOS 네이티브 환경에 포팅하여 영상 인코딩, 오디오 믹싱, 포맷 변환 기능을 구현했습니다. 멀티스레딩 기반의 비디오 렌더링 파이프라인을 구축하여 모바일 기기에서의 처리 속도를 최적화했습니다.",
+          shortDescription: "FFMPEG 라이브러리 포팅을 통한 네이티브 영상 처리 및 AI 음원 합성 엔진 구축",
+          thumbnail: "https://apprecs.org/ios/img/icons/webp/200/1557432583/AERFdOtv8R7czHLp0U8-o82uFpsSVRty1xW4cU7xkOo-icon",
+          thumbnailMode: "contain",
+          images: [
+            "https://apprecs.org/ios/img/screenshots/webp/900/1557432583/AERFdOtv8R7czHLp0U8-o82uFpsSVRty1xW4cU7xkOo-screenshot-0",
+            "https://apprecs.org/ios/img/screenshots/webp/900/1557432583/AERFdOtv8R7czHLp0U8-o82uFpsSVRty1xW4cU7xkOo-screenshot-1",
+            "https://apprecs.org/ios/img/screenshots/webp/900/1557432583/AERFdOtv8R7czHLp0U8-o82uFpsSVRty1xW4cU7xkOo-screenshot-2",
+            "https://apprecs.org/ios/img/screenshots/webp/900/1557432583/AERFdOtv8R7czHLp0U8-o82uFpsSVRty1xW4cU7xkOo-screenshot-3"
+          ],
+          techStack: ["Swift", "FFmpeg", "AVFoundation", "Metal", "CoreML", "Alamofire"],
+          features: [
+            "FFmpeg 라이브러리 직접 빌드 및 iOS 포팅",
+            "다중 트랙 오디오 믹싱 및 비디오 오버레이 합성",
+            "AI 기반 음성 추천 알고리즘 연동 API 구현"
+          ],
+          troubleshooting: [
+            {
+              problem: "고해상도 영상 인코딩 시 메인 스레드 블로킹 및 앱 응답 없음 발생",
+              solution: "FFmpeg 명령어를 비동기 큐(DispatchQueue)에서 실행하도록 래퍼(Wrapper) 클래스를 설계하고, 진행률(Progress)을 실시간으로 UI에 반영하는 콜백 시스템을 구축하여 UX를 개선했습니다."
+            },
+            {
+              problem: "특정 코덱(HEVC) 영상 처리 시 색상 왜곡 현상",
+              solution: "FFmpeg 빌드 옵션에 하드웨어 가속(VideoToolbox) 지원을 활성화하고, 색공간(YUV to RGB) 변환 필터를 파이프라인에 추가하여 원본 화질을 유지했습니다."
+            }
+          ],
+          learnings: "로우 레벨(Low-level) 미디어 라이브러리인 FFmpeg를 다루며 영상 처리 원리와 C 라이브러리 연동 경험을 쌓았습니다.",
+          externalUrl: "https://apprecs.com/ios/1557432583/auto-bgm"
+        },
+        {
+          id: "pet-management-app",
+          title: "BLE 기반 반려동물 헬스케어 솔루션",
+          date: "2022.08",
+          category: "회사 프로젝트",
+          type: "Mobile App",
+          fullDescription: "전용 측정 디바이스와 iOS 앱 간의 실시간 데이터 동기화를 담당했습니다. Core Bluetooth(BLE) 기술을 활용하여 저전력 통신 환경에서 하드웨어의 센서 데이터를 안정적으로 수신하고 처리하는 프로토콜을 구현했습니다. 디바이스 페어링부터 실시간 상태 모니터링까지, 하드웨어 연동 서비스의 전 과정을 경험했습니다.",
+          shortDescription: "Core Bluetooth(BLE)를 활용한 하드웨어 연동 및 실시간 생체 데이터 시각화",
+          thumbnail: "https://image.winudf.com/v2/image1/MzkyMDkzNTlfMTczNDY1NTgzNV8wOTA/screen-0.png?fakeurl=1&type=webp",
+          thumbnailMode: "contain",
+          images: [
+            "https://image.winudf.com/v2/image1/MzkyMDkzNTlfMTczNDY1NTgzOV8wNDg/screen-0.png?fakeurl=1&type=webp",
+            "https://image.winudf.com/v2/image1/MzkyMDkzNTlfMTczNDY1NTg1Nl8wODE/screen-1.png?fakeurl=1&type=webp",
+            "https://image.winudf.com/v2/image1/MzkyMDkzNTlfMTczNDY1NTg2MF8wMjE/screen-2.png?fakeurl=1&type=webp",
+            "https://image.winudf.com/v2/image1/MzkyMDkzNTlfMTczNDY1NTg2Ml8wODE/screen-3.png?fakeurl=1&type=webp",
+            "https://image.winudf.com/v2/image1/MzkyMDkzNTlfMTczNDY1NTg2NF8wNzI/screen-4.png?fakeurl=1&type=webp"
+          ],
+          techStack: ["Swift", "CoreBluetooth", "RxSwift", "Realm", "Charts"],
+          features: [
+            "CoreBluetooth Central Manager 구현 및 주변 기기 스캔",
+            "커스텀 GATT 프로필 기반의 데이터 패킷 파싱",
+            "실시간 생체 데이터 차트 시각화 및 로컬 DB 저장"
+          ],
+          troubleshooting: [
+            {
+              problem: "기기와 앱 간의 거리 변화로 인한 BLE 연결 끊김 및 데이터 유실",
+              solution: "RSSI 신호 강도를 모니터링하여 연결 품질이 낮아질 경우 사용자에게 알림을 보내고, 백그라운드 모드에서도 연결을 유지(State Preservation)할 수 있도록 Info.plist 옵션과 델리게이트 메서드를 최적화했습니다."
+            },
+            {
+              problem: "BLE 4.0의 MTU(20 bytes) 제한으로 인한 데이터 전송 지연",
+              solution: "대용량 센서 데이터를 보낼 때 패킷을 분할(Segmentation)하여 전송하고, 앱에서 이를 순서대로 재조립(Reassembly)하는 자체 프로토콜을 설계하여 데이터 무결성을 보장했습니다."
+            }
+          ],
+          learnings: "하드웨어 통신의 비동기적 특성과 예외 상황(연결 해제, 타임아웃)을 처리하며 견고한 통신 로직 설계 능력을 함양했습니다.",
+          externalUrl: "https://iphone.apkpure.com/app/petbalans/com.ptclab.petbalans-ios"
+        },
+        {
+          id: "car-repair-estimate",
+          title: "자동차 수리 견적 플랫폼 (카닥 스타일)",
+          date: "2023.03",
+          category: "회사 프로젝트",
+          type: "iOS App",
+          fullDescription: "정비, 세차, 외형 복원 등 자동차 애프터마켓 서비스를 위한 O2O 견적 플랫폼입니다. 업체별 견적 비교 시스템과 실시간 채팅/상담 기능을 네이티브로 구현했습니다. 대량의 이미지 업로드 및 처리를 위한 최적화 로직을 적용하고, 사용자 편의를 위한 복잡한 신청 폼의 UI를 유연하게 설계했습니다.",
+          shortDescription: "정비 업체와 사용자를 잇는 실시간 견적 비교 O2O 플랫폼 iOS 앱 개발",
+          thumbnail: null,
+          images: [],
+          techStack: ["Swift", "UIKit", "Alamofire", "Kingfisher", "SnapKit", "MVVM"],
+          features: [
+            "위치 기반 주변 정비소 검색 및 필터링",
+            "다중 이미지 선택 및 최적화 업로드 (Multipart)",
+            "업체와 사용자 간 실시간 1:1 채팅 시스템"
+          ],
+          troubleshooting: [
+            {
+              problem: "차량 파손 사진 여러 장 업로드 시 메모리 부족으로 앱 강제 종료(OOM)",
+              solution: "이미지 리사이징 및 압축(JPEG Compression) 로직을 백그라운드에서 수행하고, 대기열(Queue)을 활용해 순차적으로 업로드하도록 변경하여 메모리 피크를 70% 감소시켰습니다."
+            }
+          ],
+          learnings: "O2O 서비스의 핵심인 '사용자 요청 -> 업체 응답' 프로세스를 구현하며 복잡한 상태 관리와 비동기 처리에 능숙해졌습니다.",
+          externalUrl: null
+        },
+        {
+          id: "qr-scanner-sos",
+          title: "위치 기반 QR SOS 긴급 신고 서비스",
+          date: "2020.05",
+          category: "회사 프로젝트",
+          type: "iOS App",
+          fullDescription: "특정 구역의 QR 코드를 스캔하는 즉시 GPS 위치 정보와 함께 112 신고를 수행하는 보안 솔루션입니다. QR Scanner Library의 비전 인식 로직을 커스텀하여 저조도 등 극한 환경에서의 인식률을 높였으며, Core Location을 활용해 신고 위치의 오차 범위를 최소화하는 알고리즘을 적용했습니다.",
+          shortDescription: "비전 인식 커스텀과 정밀 GPS 기술을 결합한 지능형 긴급 신고 시스템",
+          thumbnail: "https://scontent-ssn1-1.xx.fbcdn.net/v/t39.30808-1/360101129_586193673679378_5659622599663721680_n.jpg?_nc_cat=105&ccb=1-7&_nc_sid=2d3e12&_nc_ohc=U_rGVZPZ0_gQ7kNvwG-IWCd&_nc_oc=AdqR8kN2e6mn88QZKo08Ns1bqX9vXELEgY_I5QX64-THQz_XTwzVeNefpyg9tLnKL7Y&_nc_zt=24&_nc_ht=scontent-ssn1-1.xx&_nc_gid=larZOwcMqQv-Wo_Zi25J0Q&_nc_ss=7a389&oh=00_Af2hV2Ejm94eU7joFpM1QmA3Z9Oey4_eWOd8ufq3mCA3MA&oe=69DE6384",
+          thumbnailMode: "contain",
+          images: [
+            "https://scontent-ssn1-1.xx.fbcdn.net/v/t1.6435-9/106237170_156084549342604_8620393818060676917_n.jpg?_nc_cat=111&ccb=1-7&_nc_sid=13d280&_nc_ohc=hHwpMPJQOnkQ7kNvwFuGcig&_nc_oc=Ado8KdKO1FtLKQsABBUZbvc3PhDX2zaUapn2FvLppu85xJwWtUlXUo1qHrYgcvXiJYM&_nc_zt=23&_nc_ht=scontent-ssn1-1.xx&_nc_gid=AX-qHQ4UHxM0wYxmD96faQ&_nc_ss=7a389&oh=00_Af1BrglEVTcAY4eengigDlZCuLRTaDejC94TaGT4wB2nnA&oe=6A002B0D"
+          ],
+          techStack: ["Swift", "AVFoundation", "CoreLocation", "Google Maps SDK", "Firebase FCM"],
+          features: [
+            "AVFoundation 기반 커스텀 QR 코드 스캐너 UI 구현",
+            "Core Location을 이용한 고정밀 GPS 좌표 수집",
+            "긴급 상황 시 원터치 신고 및 SMS 자동 전송"
+          ],
+          troubleshooting: [
+            {
+              problem: "저조도 환경이나 카메라 흔들림 시 QR 코드 인식 실패",
+              solution: "조도 센서 값을 감지하여 자동으로 플래시를 켜는 로직을 추가하고, AVCaptureSession의 프리셋을 조정하여 인식 속도보다 정확도를 우선시하는 비전 설정을 적용했습니다."
+            },
+            {
+              problem: "실내에서 GPS 오차 범위 증가로 인한 부정확한 신고 위치 전송",
+              solution: "GPS 신호가 약한 경우 Wi-Fi 및 통신사 기지국 기반 위치 정보를 보정값으로 활용하고, 최근 10초간의 위치 데이터를 평균 내어 오차를 줄이는 알고리즘을 구현했습니다."
+            }
+          ],
+          learnings: "안전과 직결되는 서비스인 만큼, 극단적인 상황에서도 안정적으로 동작해야 하는 신뢰성 중심의 코드를 작성하는 계기가 되었습니다.",
+          externalUrl: null
+        },
+        {
+          id: "booking-solution",
+          title: "엔터프라이즈 자원 예약 솔루션",
+          date: "2021.01",
+          category: "회사 프로젝트",
+          type: "Web/App",
+          fullDescription: "다중 지점 및 자원의 실시간 예약을 관리하기 위한 B2B 솔루션입니다. PHP와 MySQL을 활용하여 동시성 제어가 보장되는 예약 엔진을 구축했습니다. 웹 관리자 페이지와 사용자 모바일 뷰를 아우르는 풀스택 개발을 수행하며, 지점별 독립적인 예약 환경 설정 기능을 구현했습니다.",
+          shortDescription: "실시간 자원 예약 및 매장 관리를 위한 통합 관리 솔루션 구축",
+          thumbnail: null,
+          images: [],
+          techStack: ["PHP", "CodeIgniter", "MySQL", "jQuery", "REST API", "FCM"],
+          features: [
+            "지점/자원별 예약 가능 시간 슬롯 자동 생성",
+            "트랜잭션 처리를 통한 예약 중복 방지",
+            "관리자 대시보드 및 예약 통계 차트 제공"
+          ],
+          troubleshooting: [
+            {
+              problem: "동일 시간대 다수 사용자가 예약 시도 시 데이터 충돌(Double Booking)",
+              solution: "MySQL 트랜잭션 격리 수준(Isolation Level)을 조정하고 비관적 락(Pessimistic Lock)을 적용하여 동시성 문제를 원천 차단했습니다."
+            }
+          ],
+          learnings: "예약 시스템의 핵심인 정합성을 보장하기 위해 데이터베이스 락킹과 트랜잭션 관리를 깊이 있게 학습했습니다.",
+          externalUrl: null
+        },
+        {
+          id: "modbus-management",
+          title: "Modbus 기반 산업 설비 관리 시스템",
+          date: "2022.01",
+          category: "회사 프로젝트",
+          type: "Web/App",
+          fullDescription: "산업 표준 Modbus 프로토콜을 활용해 현장 기계 설비와 서버 간의 통신을 중계하는 시스템입니다. PHP를 사용하여 기기 상태 데이터를 실시간 수집하고 제어 명령을 전달하는 통신 엔진을 구축했습니다. 현장 데이터의 안정적인 트랜잭션 처리와 대시보드 시각화에 집중했습니다.",
+          shortDescription: "Modbus 프로토콜을 이용한 산업용 설비 원격 모니터링 및 제어 시스템",
+          thumbnail: null,
+          images: [],
+          techStack: ["PHP", "Modbus TCP/IP", "MySQL", "WebSocket", "Chart.js"],
+          features: [
+            "Modbus TCP 프로토콜 기반 PLC 데이터 수집 데몬 개발",
+            "웹소켓을 이용한 실시간 설비 상태 모니터링 대시보드",
+            "임계치 초과 시 알람 및 제어 명령 전송"
+          ],
+          troubleshooting: [
+            {
+              problem: "폴링(Polling) 주기가 짧아 서버 부하 증가 및 DB 병목 현상",
+              solution: "실시간 데이터는 Redis 인메모리 DB에 먼저 저장하고, 통계 분석용 데이터만 주기적으로 MySQL에 배치 저장(Batch Processing)하여 부하를 분산시켰습니다."
+            }
+          ],
+          learnings: "OT(운영 기술) 영역의 산업용 프로토콜을 웹 기술과 접목시키며 IoT/HMI 분야의 도메인 지식을 확장했습니다.",
+          externalUrl: null
+        },
+        {
+          id: "gwangju-science-museum-cms",
+          title: "광주 과학관 통합 콘텐츠 관리(CMS)",
+          date: "2023.02",
+          category: "회사 프로젝트",
+          type: "Web",
+          fullDescription: "과학관 내 전시물, 교육 프로그램, 시설 예약 및 수장고 데이터를 통합 관리하기 위한 전용 CMS입니다. Java와 Mybatis를 활용하여 계층형 데이터 구조를 설계했으며, 대량의 멀티미디어 자산을 효율적으로 관리할 수 있는 파일 시스템을 구축했습니다. 공공기관 보안 규정에 맞춘 권한 관리 시스템(RBAC)을 구현했습니다.",
+          shortDescription: "대규모 전시 및 수장고 데이터 관리를 위한 공공기관 전용 통합 CMS 개발",
+          thumbnail: null,
+          images: [],
+          techStack: ["Java 11", "Spring Boot", "MyBatis", "Oracle DB", "Apache Tomcat"],
+          features: [
+            "표준프레임워크 호환 CMS 아키텍처 설계",
+            "RBAC 기반의 관리자 권한 및 메뉴 접근 제어",
+            "대용량 첨부파일 암호화 저장 및 다운로드 이력 관리"
+          ],
+          troubleshooting: [
+            {
+              problem: "복잡한 계층형 메뉴/카테고리 조회 쿼리 속도 저하",
+              solution: "Oracle 계층형 쿼리(CONNECT BY)를 최적화하고 자주 조회되는 메뉴 트리는 EHCache를 적용하여 응답 속도를 0.1초 미만으로 단축했습니다."
+            }
+          ],
+          learnings: "공공기관 프로젝트의 엄격한 보안 요건과 표준 준수 과정을 경험하며 엔터프라이즈 솔루션 개발 감각을 익혔습니다.",
+          externalUrl: null
+        },
+        {
+          id: "gist-homepage-maintenance",
+          title: "광주과학기술원(GIST) 대표 홈페이지 유지보수",
+          date: "2022.01",
+          category: "유지보수 용역",
+          type: "Web",
+          fullDescription: "교육기관 대표 플랫폼의 안정성 확보를 위한 기술 지원 및 기능 개선을 수행했습니다. PHP 및 Java 환경의 레거시 코드를 분석하여 성능 병목 지점을 개선하고, 신규 웹 접근성 가이드라인(WA) 준수를 위한 UI 패치를 진행했습니다. 대량 트래픽 발생 시 안정적인 서비스 운영을 위한 모니터링과 패치를 담당했습니다.",
+          shortDescription: "GIST 대표 홈페이지의 안정적 운영 및 기능 개선을 위한 상시 유지보수",
+          thumbnail: null,
+          images: [],
+          techStack: ["PHP", "Java", "JavaScript", "Linux", "Apache", "Web Accessibility"],
+          features: [
+            "웹 접근성(WA) 인증 마크 획득을 위한 ARIA 태그 적용",
+            "Apache 로그 분석을 통한 이상 징후 모니터링 스크립트 작성",
+            "레거시 코드 리팩토링 및 보안 취약점 조치"
+          ],
+          troubleshooting: [
+            {
+              problem: "입시 기간 등 트래픽 폭주 시 서버 응답 지연",
+              solution: "정적 리소스(이미지, CSS, JS)에 대한 브라우저 캐싱 정책을 재설정하고, Apache Keep-Alive 설정을 튜닝하여 동시 접속자 처리를 원활하게 개선했습니다."
+            }
+          ],
+          learnings: "기존 코드를 분석하고 개선하는 유지보수 경험을 통해 코드 가독성과 문서화의 중요성을 깨달았습니다.",
+          externalUrl: null
+        },
+        {
+          id: "tlex",
+          title: "TLEX (쇼핑 정보 큐레이션)",
+          date: "2019.02",
+          category: "개인 프로젝트",
+          type: "iOS App",
+          fullDescription: "파편화된 쇼핑몰 정보를 통합하여 제공하는 첫 개인 프로젝트입니다. 초기 배포 시 약 3개월간 겪은 잦은 리젝 사유를 분석하고 대응하며 Apple의 휴먼 인터페이스 가이드라인(HIG)과 보안 정책을 깊이 있게 이해하게 되었습니다. Alamofire를 활용한 효율적인 API 통신과 NoSQL 기반의 데이터 구조 설계를 직접 수행했습니다.",
+          shortDescription: "Apple 심사 가이드라인 분석과 리젝 극복을 통해 완성한 첫 스토어 출시 앱",
+          thumbnail: "https://is2-ssl.mzstatic.com/image/thumb/Purple123/v4/0d/45/0d/0d450dc3-97cb-0f50-42b7-77ab5e2ee5c4/pr_source.png/750x750bb.jpeg",
+          images: [
+            "https://is2-ssl.mzstatic.com/image/thumb/Purple123/v4/0d/45/0d/0d450dc3-97cb-0f50-42b7-77ab5e2ee5c4/pr_source.png/750x750bb.jpeg",
+            "https://is1-ssl.mzstatic.com/image/thumb/Purple123/v4/69/38/4c/69384cb1-3cfa-3dac-b9c9-5ca150e1d76b/pr_source.png/750x750bb.jpeg",
+            "https://is4-ssl.mzstatic.com/image/thumb/Purple113/v4/31/95/b8/3195b8d9-0824-4637-f447-a06f99c087ef/pr_source.png/750x750bb.jpeg"
+          ],
+          techStack: ["Swift", "Alamofire", "NoSQL", "AutoLayout"],
+          features: [
+            "REST API를 통한 쇼핑몰 메타데이터 크롤링 및 파싱",
+            "사용자 선호도 기반 카테고리 필터링 시스템",
+            "UICollectionView 커스텀 레이아웃을 통한 그리드 뷰 구현"
+          ],
+          troubleshooting: [
+            {
+              problem: "Apple 앱 스토어 심사 리젝 (Metadata Rejected, Guideline 4.2)",
+              solution: "단순 웹뷰 래퍼가 아닌 네이티브 기능을 강화하기 위해 '찜하기', '최근 본 상품' 등 로컬 데이터베이스 기능을 추가하고, HIG에 맞춘 디자인 개선으로 심사를 통과했습니다."
+            }
+          ],
+          learnings: "첫 배포 과정을 겪으며 Apple의 심사 기준과 플랫폼 가이드라인을 철저히 준수하는 마인드셋을 갖추게 되었습니다.",
+          externalUrl: "https://appadvice.com/app/tlex-eb-82-a8-ec-9e-90-ec-87-bc-ed-95-91-eb-aa-b0-ed-95-9c-ea-b3-b3-ec-97-90/1476772170"
+        },
+        {
+          id: "eggtimer",
+          title: "EggTimer (SwiftUI 기반 타이머)",
+          date: "2020.05",
+          category: "개인 프로젝트",
+          type: "iOS App",
+          fullDescription: "SwiftUI의 선언적 UI 프레임워크를 심도 있게 학습하기 위해 기획한 프로젝트입니다. UserNotifications 프레임워크를 활용하여 앱이 백그라운드에 있을 때도 정확한 알림을 전달하도록 설계했습니다. Combine 프레임워크를 사용하여 타이머의 상태 변화를 반응형으로 처리하는 아키텍처를 실습했습니다.",
+          shortDescription: "SwiftUI와 Combine을 활용한 반응형 상태 관리 및 알림 시스템 구현",
+          thumbnail: "https://is5-ssl.mzstatic.com/image/thumb/Purple123/v4/ba/1d/a0/ba1da07d-57e3-89b9-1830-9ca72b380c9c/pr_source.png/750x750bb.jpeg",
+          images: [
+            "https://is5-ssl.mzstatic.com/image/thumb/Purple123/v4/ba/1d/a0/ba1da07d-57e3-89b9-1830-9ca72b380c9c/pr_source.png/750x750bb.jpeg",
+            "https://is4-ssl.mzstatic.com/image/thumb/Purple123/v4/8e/e9/08/8ee90831-6b3c-ac9f-8e38-fbf4a0f1e224/pr_source.png/750x750bb.jpeg",
+            "https://is4-ssl.mzstatic.com/image/thumb/Purple123/v4/82/3e/10/823e1019-9d9e-b6c2-f8f0-99e0d647cde7/pr_source.png/750x750bb.jpeg"
+          ],
+          techStack: ["SwiftUI", "Combine", "UserNotifications"],
+          features: [
+            "SwiftUI 기반의 선언형 UI 및 다크 모드 지원",
+            "Combine Framework를 이용한 타이머 로직 상태 관리",
+            "UserNotifications를 활용한 백그라운드 알림 처리"
+          ],
+          troubleshooting: [
+            {
+              problem: "앱이 백그라운드로 진입 시 타이머 오차 발생",
+              solution: "단순 타이머 카운트다운 방식이 아닌, '종료 목표 시간(Target Date)'을 저장하고 앱이 포그라운드로 돌아올 때 현재 시간과 비교하여 남은 시간을 재계산하는 방식으로 오차를 제거했습니다."
+            }
+          ],
+          learnings: "SwiftUI의 상태 기반 렌더링 방식과 Combine의 반응형 프로그래밍 패러다임을 이해하는 중요한 프로젝트였습니다.",
+          externalUrl: "https://appadvice.com/app/ec-97-90-ea-b7-b8-ed-83-80-ec-9d-b4-eb-a8-b8-eggtimer/1515464681"
+        }
+      ];
+    </script>
+  </div>
+
+  </div>
+  </div>
