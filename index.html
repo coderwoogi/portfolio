@@ -7,7 +7,7 @@
   <title>CTU Portfolio</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
     crossorigin="anonymous" referrerpolicy="no-referrer" />
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=3">
   <style>
     .arm-left {
       bottom: 80px;
@@ -226,7 +226,7 @@
       width: 100%;
       height: 100%;
       z-index: 0;
-      pointer-events: auto;
+      pointer-events: none;
       transition: filter 0.2s ease;
       filter: brightness(1) contrast(1);
       background: transparent;
@@ -234,7 +234,7 @@
 
     #smokey-fluid-canvas.portfolio-active {
       z-index: 50;
-      pointer-events: auto;
+      pointer-events: none;
     }
 
     .content {
@@ -244,10 +244,12 @@
       margin: 0 auto;
       animation: floatUp 6s ease-in-out infinite alternate;
       padding: 0 20px;
+      touch-action: pan-y;
     }
 
     .hero {
       min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -419,6 +421,11 @@
     }
 
     @media (max-width: 1024px) {
+      .content {
+        animation: none;
+        transform: none;
+      }
+
       .hero-grid {
         grid-template-columns: 1fr;
         gap: 2.5rem;
@@ -1098,13 +1105,15 @@
       padding: 5rem 3rem 3rem 3rem;
       overflow-y: auto;
       z-index: 100;
-      pointer-events: auto;
+      pointer-events: none;
+      -webkit-overflow-scrolling: touch;
     }
 
     .about-container.show {
       opacity: 1;
       visibility: visible;
       transform: translate(-50%, -50%) scale(1);
+      pointer-events: auto;
       transition: opacity 0.8s ease, transform 0.8s ease, visibility 0s 0s;
     }
 
@@ -1240,8 +1249,7 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
       grid-auto-rows: 1fr;
       gap: 2rem;
-      user-select: none;
-      -webkit-user-select: none;
+      touch-action: pan-y;
     }
 
     @media (max-width: 900px) {
@@ -1453,12 +1461,14 @@
       align-items: center;
       justify-content: center;
       opacity: 0;
+      pointer-events: none;
       transition: opacity 0.3s ease;
     }
 
     .detail-modal.show {
       display: flex;
       opacity: 1;
+      pointer-events: auto;
     }
 
     .detail-content {
@@ -1471,8 +1481,35 @@
       border-radius: 20px;
       padding: 3rem;
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-y;
       transform: scale(0.9);
       transition: transform 0.3s ease;
+    }
+
+    .hero,
+    .skills-showcase,
+    .portfolio-section,
+    .intro-section,
+    .skill-card,
+    .project-card,
+    .project-content,
+    .project-description,
+    .detail-body,
+    .detail-gallery,
+    .detail-gallery-track {
+      touch-action: pan-y;
+    }
+
+    .memoji-container img,
+    .intro-memoji,
+    .project-image img,
+    .detail-image img,
+    .detail-gallery-item img {
+      -webkit-user-drag: none;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: pan-y;
     }
 
     .detail-modal.show .detail-content {
@@ -1605,6 +1642,50 @@
 
 <body>
   <canvas id="smokey-fluid-canvas"></canvas>
+
+  <script>
+    (function () {
+      var isTouchDevice = window.matchMedia('(pointer: coarse)').matches
+        || 'ontouchstart' in window
+        || (window.navigator && window.navigator.maxTouchPoints > 0);
+
+      if (!isTouchDevice) return;
+
+      var startX = 0;
+      var startY = 0;
+      var lastY = 0;
+
+      function shouldUseNativeScroll(target) {
+        if (!target || !target.closest) return false;
+        return !!target.closest('.detail-modal.show, .detail-gallery-track');
+      }
+
+      document.addEventListener('touchstart', function (event) {
+        if (event.touches.length !== 1) return;
+        var touch = event.touches[0];
+        startX = touch.clientX;
+        startY = touch.clientY;
+        lastY = touch.clientY;
+      }, { passive: true });
+
+      document.addEventListener('touchmove', function (event) {
+        if (event.touches.length !== 1 || shouldUseNativeScroll(event.target)) return;
+
+        var touch = event.touches[0];
+        var deltaX = touch.clientX - startX;
+        var deltaYFromStart = touch.clientY - startY;
+        var deltaY = lastY - touch.clientY;
+
+        if (Math.abs(deltaYFromStart) <= Math.abs(deltaX)) return;
+
+        window.scrollBy(0, deltaY);
+        lastY = touch.clientY;
+        event.preventDefault();
+      }, { passive: false });
+
+      window.__portfolioTouchScrollFallbackReady = true;
+    })();
+  </script>
 
   <div class="content">
     <header class="hero">
@@ -2009,6 +2090,10 @@
       function initVariableProximity() {
         const root = document.querySelector('.content');
         if (!root) return;
+        const isTouchDevice = window.matchMedia('(pointer: coarse)').matches
+          || 'ontouchstart' in window
+          || navigator.maxTouchPoints > 0;
+        if (isTouchDevice) return;
 
         const state = {
           tokens: [],
