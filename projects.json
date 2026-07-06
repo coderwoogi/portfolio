@@ -481,5 +481,469 @@
     ],
     "learnings": "SwiftUI의 상태 기반 렌더링 방식과 Combine의 반응형 프로그래밍 패러다임을 이해하는 중요한 프로젝트였습니다.",
     "externalUrl": "https://appadvice.com/app/ec-97-90-ea-b7-b8-ed-83-80-ec-9d-b4-eb-a8-b8-eggtimer/1515464681"
+  },
+  {
+    "id": "joygrow-tclip",
+    "title": "트클립 (TCLIP)",
+    "date": "2020",
+    "category": "회사 프로젝트",
+    "type": "Hybrid App",
+    "fullDescription": "트위치 스트리머와 시청자를 위한 서드파티 SNS 앱입니다. 트위치 API를 활용해 방송·클립 영상을 앱 안에서 바로 스트리밍하고, 팔로우·피드·댓글 등 SNS 기능으로 크리에이터와 팬이 소통할 수 있도록 구성했습니다. React Native 기반 하이브리드로 iOS·Android를 함께 지원합니다.",
+    "shortDescription": "트위치 사용자를 위한 서드파티 SNS. 방송·클립·소통을 한 곳에서 즐기는 커뮤니티 앱",
+    "thumbnail": "img/joygrow/joygrow-tclip-thumb.jpg",
+    "thumbnailMode": "contain",
+    "images": [
+      "img/joygrow/joygrow-tclip-1.jpg",
+      "img/joygrow/joygrow-tclip-2.jpg",
+      "img/joygrow/joygrow-tclip-3.jpg",
+      "img/joygrow/joygrow-tclip-4.jpg"
+    ],
+    "techStack": [
+      "React Native",
+      "Twitch API",
+      "JavaScript",
+      "REST API",
+      "영상 스트리밍"
+    ],
+    "features": [
+      "트위치 API 연동 방송·클립 스트리밍",
+      "팔로우·피드·댓글 SNS 기능",
+      "크리에이터-팬 커뮤니티 공간",
+      "iOS·Android 하이브리드 지원"
+    ],
+    "troubleshooting": [],
+    "learnings": "",
+    "externalUrl": ""
+  },
+  {
+    "id": "joygrow-sorc",
+    "title": "SORC (원동기 후방센서 앱)",
+    "date": "2021",
+    "category": "회사 프로젝트",
+    "type": "Mobile App",
+    "fullDescription": "SORC는 원동기(이륜차)에 장착되는 후방센서를 제어하는 IoT 앱입니다. 후방 카메라 이미지를 실시간으로 스트리밍하고, 지도와 후방 거리 안내, 소리 경고 기능을 제공해 주행 안전을 돕습니다.",
+    "shortDescription": "원동기 후방센서를 제어하는 IoT 앱. 카메라 영상 실시간 스트리밍과 후방 거리 경고 제공",
+    "thumbnail": "img/joygrow/joygrow-sorc-thumb.png",
+    "thumbnailMode": "contain",
+    "images": [
+      "img/joygrow/joygrow-sorc-1.png",
+      "img/joygrow/joygrow-sorc-2.png",
+      "img/joygrow/joygrow-sorc-3.png"
+    ],
+    "techStack": [
+      "IoT",
+      "실시간 영상 스트리밍",
+      "GPS",
+      "Map API",
+      "Bluetooth"
+    ],
+    "features": [
+      "후방 카메라 실시간 스트리밍",
+      "후방 거리 안내 및 소리 경고",
+      "지도 기반 위치 안내",
+      "IoT 센서 기기 제어"
+    ],
+    "troubleshooting": [],
+    "learnings": "",
+    "externalUrl": ""
+  },
+  {
+    "id": "joygrow-gallaeyo",
+    "title": "갈래요 (대리기사 복귀 도움 앱)",
+    "date": "2021",
+    "category": "회사 프로젝트",
+    "type": "Mobile App",
+    "fullDescription": "대리운전 기사가 운행을 마친 뒤 복귀·이동을 효율적으로 할 수 있도록 돕는 앱입니다. 현재 위치를 기반으로 복귀 경로와 이동 수단을 안내하고, 기사 간 정보 공유로 다음 콜까지의 이동 동선을 최적화합니다.",
+    "shortDescription": "대리운전 기사의 복귀 이동을 돕는 앱. 경로·이동 수단 안내로 다음 콜까지 동선 최적화",
+    "thumbnail": "",
+    "thumbnailMode": "contain",
+    "images": [
+      "img/joygrow/joygrow-gallaeyo-1.png",
+      "img/joygrow/joygrow-gallaeyo-2.png",
+      "img/joygrow/joygrow-gallaeyo-3.png",
+      "img/joygrow/joygrow-gallaeyo-4.png"
+    ],
+    "techStack": [
+      "React Native",
+      "Google Maps API",
+      "GPS",
+      "REST API"
+    ],
+    "features": [
+      "위치 기반 복귀 경로 안내",
+      "이동 수단·동선 추천",
+      "기사 간 정보 공유",
+      "지도 기반 실시간 위치"
+    ],
+    "troubleshooting": [],
+    "learnings": "",
+    "externalUrl": ""
+  },
+  {
+    "id": "joygrow-themeans",
+    "title": "더민스 (The Means)",
+    "date": "2020",
+    "category": "회사 프로젝트",
+    "type": "Mobile App",
+    "fullDescription": "IoT 인테리어 조명을 제어하는 앱입니다. 블루투스·WiFi로 연결한 조명을 앱에서 켜고 끄거나 색·밝기를 조절하고, 구글 어시스턴트·네이버 클로바 음성 비서와 연동해 음성으로 조명과 스피커를 제어할 수 있습니다.",
+    "shortDescription": "블루투스·WiFi 조명 제어와 음성 비서(구글·클로바) 연동 IoT 인테리어 조명 앱",
+    "thumbnail": "img/joygrow/joygrow-themeans-thumb.png",
+    "thumbnailMode": "contain",
+    "images": [
+      "img/joygrow/joygrow-themeans-1.png",
+      "img/joygrow/joygrow-themeans-2.png",
+      "img/joygrow/joygrow-themeans-3.png",
+      "img/joygrow/joygrow-themeans-4.png"
+    ],
+    "techStack": [
+      "React Native",
+      "Bluetooth",
+      "WiFi",
+      "Google Assistant",
+      "Naver Clova",
+      "IoT"
+    ],
+    "features": [
+      "블루투스·WiFi 조명 연결 및 제어",
+      "색상·밝기 조절",
+      "구글 어시스턴트·클로바 음성 제어",
+      "스피커 연동 제어"
+    ],
+    "troubleshooting": [],
+    "learnings": "",
+    "externalUrl": ""
+  },
+  {
+    "id": "joygrow-drone-survey",
+    "title": "범용 드론조사 시스템 (DJI 드론 제어)",
+    "date": "2021",
+    "category": "회사 프로젝트",
+    "type": "Mobile App",
+    "fullDescription": "DJI 드론의 비행과 촬영을 제어하는 범용 조사 시스템 앱입니다. DJI Mobile SDK를 활용해 자율·경로 비행, 사진·영상 촬영, 데이터 전송 기능을 앱용으로 패키지화하고, 다양한 조사 업무 시스템에 맞게 드론 제어 기능을 커스텀할 수 있도록 구성했습니다.",
+    "shortDescription": "DJI 드론의 자율 경로비행·사진/영상 촬영·데이터 전송을 제어하는 조사용 앱",
+    "thumbnail": "img/joygrow/joygrow-drone-survey-thumb.png",
+    "thumbnailMode": "contain",
+    "images": [
+      "img/joygrow/joygrow-drone-survey-1.png",
+      "img/joygrow/joygrow-drone-survey-2.jpg"
+    ],
+    "techStack": [
+      "DJI Mobile SDK",
+      "Map API",
+      "GPS",
+      "영상 촬영",
+      "REST API"
+    ],
+    "features": [
+      "자율·경로 자동 비행 제어",
+      "사진·영상 촬영 및 데이터 전송",
+      "지도 기반 촬영 경로 설정",
+      "타 시스템 연동용 제어 API 패키지화"
+    ],
+    "troubleshooting": [],
+    "learnings": "",
+    "externalUrl": ""
+  },
+  {
+    "id": "joygrow-korea-post-portal",
+    "title": "우정사업본부 행정포털 모바일 앱",
+    "date": "2021.12",
+    "category": "회사 프로젝트",
+    "type": "Mobile App",
+    "fullDescription": "우정사업본부(우체국) 행정포털을 모바일 환경에서 이용할 수 있도록 개발한 앱입니다. 공지·업무 메뉴·자료 열람 등 포털 기능을 모바일 UX에 맞게 재구성해, 행정 업무를 이동 중에도 처리할 수 있도록 지원합니다.",
+    "shortDescription": "우정사업본부 행정포털을 모바일에서 이용하도록 구현한 행정 업무 앱",
+    "thumbnail": "img/joygrow/joygrow-korea-post-portal-thumb.png",
+    "thumbnailMode": "contain",
+    "images": [
+      "img/joygrow/joygrow-korea-post-portal-1.png",
+      "img/joygrow/joygrow-korea-post-portal-2.png",
+      "img/joygrow/joygrow-korea-post-portal-3.png",
+      "img/joygrow/joygrow-korea-post-portal-4.png"
+    ],
+    "techStack": [
+      "React Native",
+      "REST API",
+      "JavaScript"
+    ],
+    "features": [
+      "행정포털 주요 메뉴 모바일 제공",
+      "공지·자료 열람",
+      "모바일 최적화 업무 UX",
+      "포털 시스템 연동"
+    ],
+    "troubleshooting": [],
+    "learnings": "",
+    "externalUrl": ""
+  },
+  {
+    "id": "joygrow-bravequeen",
+    "title": "브레이브퀸 (요거트 쇼핑 앱)",
+    "date": "2021.10",
+    "category": "회사 프로젝트",
+    "type": "Mobile App",
+    "fullDescription": "요거트 상품을 판매하는 쇼핑 플랫폼 앱입니다. 상품 목록·상세, 장바구니, 주문·결제 흐름을 갖춘 커머스 앱으로, 리뷰와 상세 페이지를 통해 구매 전환을 돕도록 구성했습니다.",
+    "shortDescription": "요거트 전문 쇼핑 플랫폼. 상품 탐색부터 주문·결제까지 지원하는 커머스 앱",
+    "thumbnail": "img/joygrow/joygrow-bravequeen-thumb.jpg",
+    "thumbnailMode": "contain",
+    "images": [
+      "img/joygrow/joygrow-bravequeen-1.png",
+      "img/joygrow/joygrow-bravequeen-2.png",
+      "img/joygrow/joygrow-bravequeen-3.png",
+      "img/joygrow/joygrow-bravequeen-4.png"
+    ],
+    "techStack": [
+      "React Native",
+      "REST API",
+      "PG 결제",
+      "커머스"
+    ],
+    "features": [
+      "상품 목록·상세·검색",
+      "장바구니 및 주문·결제",
+      "리뷰·상세페이지",
+      "커머스 운영 연동"
+    ],
+    "troubleshooting": [],
+    "learnings": "",
+    "externalUrl": ""
+  },
+  {
+    "id": "joygrow-uremind",
+    "title": "유얼마인드 (남성복 쇼핑몰)",
+    "date": "2020",
+    "category": "회사 프로젝트",
+    "type": "Web",
+    "fullDescription": "남성복을 판매하는 온라인 쇼핑몰 웹사이트입니다. PHP·Bootstrap 기반으로 상품 진열, 상세 페이지, 장바구니·주문 흐름을 구성하고, 모바일까지 대응하는 반응형 커머스 사이트로 구축했습니다.",
+    "shortDescription": "남성복 온라인 쇼핑몰. 상품 진열·상세·주문을 갖춘 반응형 커머스 웹",
+    "thumbnail": "",
+    "thumbnailMode": "contain",
+    "images": [
+      "img/joygrow/joygrow-uremind-1.png",
+      "img/joygrow/joygrow-uremind-2.png"
+    ],
+    "techStack": [
+      "PHP",
+      "Bootstrap",
+      "JavaScript",
+      "MySQL"
+    ],
+    "features": [
+      "상품 진열·카테고리",
+      "상품 상세·장바구니·주문",
+      "반응형 커머스 UI",
+      "관리자 상품·주문 관리"
+    ],
+    "troubleshooting": [],
+    "learnings": "",
+    "externalUrl": ""
+  },
+  {
+    "id": "joygrow-laonhill",
+    "title": "라온힐 (비즈니스 홈페이지)",
+    "date": "2020",
+    "category": "회사 프로젝트",
+    "type": "Web",
+    "fullDescription": "라온힐의 비즈니스 홈페이지입니다. 기업·서비스 소개, 파트너·고객 안내, 공지·문의 기능을 PHP·Bootstrap 기반으로 구성하고, 모바일까지 대응하는 반응형으로 제작했습니다.",
+    "shortDescription": "기업·서비스 소개와 문의를 담은 비즈니스 홈페이지",
+    "thumbnail": "img/joygrow/joygrow-laonhill-thumb.png",
+    "thumbnailMode": "contain",
+    "images": [
+      "img/joygrow/joygrow-laonhill-1.png",
+      "img/joygrow/joygrow-laonhill-2.png",
+      "img/joygrow/joygrow-laonhill-3.png"
+    ],
+    "techStack": [
+      "PHP",
+      "Bootstrap",
+      "JavaScript"
+    ],
+    "features": [
+      "기업·서비스 소개 페이지",
+      "공지·문의 기능",
+      "파트너·고객 안내",
+      "반응형 디자인"
+    ],
+    "troubleshooting": [],
+    "learnings": "",
+    "externalUrl": ""
+  },
+  {
+    "id": "joygrow-creator-coop",
+    "title": "크리에이터 협동조합 (커뮤니티 사이트)",
+    "date": "2021",
+    "category": "회사 프로젝트",
+    "type": "Web",
+    "fullDescription": "광주·전남 유튜브 크리에이터들의 커뮤니티 공간으로 개발된 사이트입니다. 유튜브 영상을 업로드하고 시청할 수 있으며, 게시판·회원 기능을 갖춘 커뮤니티로, 모바일 환경에도 최적화하여 개발했습니다.",
+    "shortDescription": "광주·전남 유튜브 크리에이터 커뮤니티. 영상 업로드·시청을 지원하는 반응형 사이트",
+    "thumbnail": "",
+    "thumbnailMode": "contain",
+    "images": [
+      "img/joygrow/joygrow-creator-coop-1.png",
+      "img/joygrow/joygrow-creator-coop-2.png",
+      "img/joygrow/joygrow-creator-coop-3.png"
+    ],
+    "techStack": [
+      "PHP",
+      "Bootstrap",
+      "YouTube API",
+      "MySQL"
+    ],
+    "features": [
+      "유튜브 영상 업로드·시청",
+      "게시판·회원 커뮤니티",
+      "크리에이터 소개",
+      "모바일 최적화 반응형"
+    ],
+    "troubleshooting": [],
+    "learnings": "",
+    "externalUrl": ""
+  },
+  {
+    "id": "joygrow-samsung-elevator",
+    "title": "삼성엘리베이터 (비즈니스 홈페이지)",
+    "date": "2020",
+    "category": "회사 프로젝트",
+    "type": "Web",
+    "fullDescription": "삼성엘리베이터의 비즈니스 홈페이지입니다. 회사 소개, 제품·서비스 안내, 문의 기능을 PHP·Bootstrap 기반으로 구성하고 반응형으로 제작했습니다.",
+    "shortDescription": "오랜 경험과 노하우를 강조한 삼성엘리베이터 비즈니스 홈페이지",
+    "thumbnail": "",
+    "thumbnailMode": "contain",
+    "images": [
+      "img/joygrow/joygrow-samsung-elevator-1.png",
+      "img/joygrow/joygrow-samsung-elevator-2.png"
+    ],
+    "techStack": [
+      "PHP",
+      "Bootstrap",
+      "JavaScript"
+    ],
+    "features": [
+      "회사·서비스 소개",
+      "제품 정보 안내",
+      "문의 기능",
+      "반응형 디자인"
+    ],
+    "troubleshooting": [],
+    "learnings": "",
+    "externalUrl": ""
+  },
+  {
+    "id": "joygrow-geumnam-arcade",
+    "title": "금남지하도상가 (커뮤니티 사이트)",
+    "date": "2021",
+    "category": "회사 프로젝트",
+    "type": "Web",
+    "fullDescription": "금남지하도상가 입점사들의 커뮤니티 용도로 개발된 사이트입니다. 공지·소식통 게시판을 중심으로 입점사 간 소통을 지원하며, 모바일 환경에 최적화되도록 반응형 디자인으로 개발했습니다.",
+    "shortDescription": "금남지하도상가 입점사 커뮤니티. 공지·소식 공유를 위한 모바일 전용 반응형 사이트",
+    "thumbnail": "",
+    "thumbnailMode": "contain",
+    "images": [
+      "img/joygrow/joygrow-geumnam-arcade-1.png",
+      "img/joygrow/joygrow-geumnam-arcade-2.png",
+      "img/joygrow/joygrow-geumnam-arcade-3.png"
+    ],
+    "techStack": [
+      "PHP",
+      "Bootstrap",
+      "MySQL"
+    ],
+    "features": [
+      "입점사 커뮤니티 게시판",
+      "공지·소식통",
+      "입점 정보 안내",
+      "모바일 최적화 반응형"
+    ],
+    "troubleshooting": [],
+    "learnings": "",
+    "externalUrl": ""
+  },
+  {
+    "id": "joygrow-payday",
+    "title": "페이데이 (중고 명품 쇼핑몰)",
+    "date": "2021",
+    "category": "회사 프로젝트",
+    "type": "Web",
+    "fullDescription": "중고 명품을 사고파는 온라인 쇼핑몰 웹사이트입니다. 상품 등록·사진 업로드, 상품 목록·상세, 주문·결제 흐름을 PHP·Bootstrap 기반으로 구성한 커머스 사이트입니다.",
+    "shortDescription": "중고 명품을 거래하는 온라인 쇼핑몰. 상품 등록·주문·결제를 갖춘 커머스 웹",
+    "thumbnail": "",
+    "thumbnailMode": "contain",
+    "images": [
+      "img/joygrow/joygrow-payday-1.png",
+      "img/joygrow/joygrow-payday-2.png",
+      "img/joygrow/joygrow-payday-3.png"
+    ],
+    "techStack": [
+      "PHP",
+      "Bootstrap",
+      "JavaScript",
+      "MySQL"
+    ],
+    "features": [
+      "상품 등록·사진 업로드",
+      "상품 목록·상세·검색",
+      "주문·결제 흐름",
+      "관리자 상품·주문 관리"
+    ],
+    "troubleshooting": [],
+    "learnings": "",
+    "externalUrl": ""
+  },
+  {
+    "id": "joygrow-gwangju-energy",
+    "title": "광주 에너지 정보 플랫폼",
+    "date": "2021.12",
+    "category": "회사 프로젝트",
+    "type": "Web",
+    "fullDescription": "광주광역시의 전기·가스·수도·열 사용량 및 이산화탄소 배출량을 모니터링하고, 지역별·건물별로 조회할 수 있는 에너지 정보 플랫폼입니다. 실시간 에너지 정보를 가공해 대시보드로 모니터링할 수 있는 기능을 포함합니다.",
+    "shortDescription": "광주광역시 전기·가스·수도·열 사용량과 CO₂ 배출량을 모니터링하는 정보 플랫폼",
+    "thumbnail": "",
+    "thumbnailMode": "contain",
+    "images": [
+      "img/joygrow/joygrow-gwangju-energy-1.png"
+    ],
+    "techStack": [
+      "PHP",
+      "JavaScript",
+      "Chart 시각화",
+      "실시간 모니터링",
+      "REST API"
+    ],
+    "features": [
+      "전기·가스·수도·열 사용량 모니터링",
+      "이산화탄소 배출량 조회",
+      "지역별·건물별 데이터 조회",
+      "실시간 에너지 대시보드 시각화"
+    ],
+    "troubleshooting": [],
+    "learnings": "",
+    "externalUrl": ""
+  },
+  {
+    "id": "joygrow-byeolmi",
+    "title": "별미상회 (밀키트 컨설팅·판매 플랫폼)",
+    "date": "2021.09",
+    "category": "회사 프로젝트",
+    "type": "Web/App",
+    "fullDescription": "별미상회는 지역 자영업자가 판매 중인 메뉴를 밀키트로 판매하도록 돕는 통합 플랫폼입니다. '즉석식품제조가공업'·'통신판매업' 신고 가이드부터 포장·디자인·유통 테스트, 주문·CS 위탁 운영, 상세페이지 제작과 온라인 쇼핑몰 입점까지 밀키트 사업의 시작부터 판매까지 성장을 지원합니다. 남도의 맛을 전국으로 알리고 지역 소상공인의 새로운 매출 판로를 만들어 언택트 경제 활성화에 기여하는 것을 목표로 합니다.",
+    "shortDescription": "지역 자영업자의 메뉴를 밀키트로 만들어 파는 컨설팅·위탁판매·쇼핑몰 통합 플랫폼",
+    "thumbnail": "",
+    "thumbnailMode": "contain",
+    "images": [],
+    "techStack": [
+      "PHP",
+      "Bootstrap",
+      "React Native",
+      "PG 결제",
+      "쇼핑몰"
+    ],
+    "features": [
+      "밀키트 사업 신고·컨설팅 가이드",
+      "포장·디자인·유통 테스트 지원",
+      "주문 관리·CS 위탁 운영",
+      "상세페이지 제작 및 온라인 쇼핑몰 입점"
+    ],
+    "troubleshooting": [],
+    "learnings": "",
+    "externalUrl": ""
   }
 ]

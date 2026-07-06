@@ -1,0 +1,5 @@
+# Local tooling / preview config
+.claude/
+
+# Large bundled design source (kept locally, not versioned)
+최태욱 포트폴리오.html
